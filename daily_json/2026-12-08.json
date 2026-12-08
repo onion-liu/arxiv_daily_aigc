@@ -1,0 +1,1571 @@
+[
+    {
+        "title": "Coarse-to-Sparse Diffusion for Efficient Image and Video Generation",
+        "summary": "Diffusion models have been widely used for visual content generation, but self-attention in diffusion transformers scales quadratically with the number of generated tokens, making it substantially more costly to scale to higher resolutions and longer videos. The power-law spectra of images and videos suggest that diffusion models resolve coarse low-frequency structure early in denoising, with attention increasingly localized as high-frequency details emerge. We propose Coarse-to-Sparse (C2S) Diffusion, a principled framework that accelerates diffusion models by progressively increasing resolution and localizing attention during denoising. To this end, we use the model's power spectrum to determine spatiotemporal coarse and sparse schedules with only two hyperparameters. C2S accelerates pre-trained diffusion models training-free by up to 12.8x on images, 7.6x on videos, and 86.6x with few-step distillation, generating faster than one base-model denoising step while maintaining high generation quality. It also accelerates world-action models while maintaining success rate, improves quality and efficiency with post-training, and supports pre-training with an order of magnitude less compute.",
+        "url": "http://arxiv.org/abs/2612.10446v1",
+        "published_date": "2026-12-07T06:46:34+00:00",
+        "updated_date": "2026-12-07T06:46:34+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Howard Xiao",
+            "Weiwei Wu",
+            "Gordon Wetzstein"
+        ],
+        "tldr": "The paper introduces Coarse-to-Sparse (C2S) Diffusion, a training-free framework that accelerates visual generation by leveraging the power-law spectra of images and videos to dynamically localize attention during denoising.",
+        "tldr_zh": "该论文提出了 Coarse-to-Sparse (C2S) Diffusion 框架，通过利用图像和视频的幂律频谱特性，在去噪过程中动态定位注意力机制，从而在无需额外训练的情况下显著提升图像和视频的生成效率。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 10,
+        "overall_priority_score": 10
+    },
+    {
+        "title": "Inference-Time Self-Aligned Drift for Few-Step Flow Matching",
+        "summary": "Flow Matching (FM) provides an efficient formulation for continuous-time generative modeling through deterministic transport. However, coarse ordinary differential equation (ODE) inference can suppress variation in the generated distribution when sampling is reduced to only a few steps. Stochastic differential equation (SDE) sampling offers a source of random fluctuations, but simply adding isotropic noise to a coarse update cannot generally restore the lost covariance. To improve few-step generation, we propose Self-Aligned Drift (SADrift), an inference-time framework that combines a velocity-history drift correction with local stochastic refinement. Specifically, SADrift forms the drift from the difference between the current velocity and a moving average of past predictions, and integrates it with Gaussian fluctuations through an exact local Ornstein--Uhlenbeck transition whose noise scale is calibrated from the model's response to previous sampling perturbations. For linear FM, we quantify the covariance omitted by a population Euler step and relate it to velocity changes along the flow. By accounting for stochastic history and calibration bias, we derive conditions for reducing the leading local covariance error. The refinement requires no retraining, external guidance models, or additional neural function evaluations (NFE). On ImageNet-256 with pretrained SiT-XL/2, SADrift reduces Euler FID from 8.35 to 3.82 at 10 NFE and achieves FID 2.00 with Heun2 at 20 steps. It also improves VBench temporal consistency scores on few-step video generation with a distilled Wan2.1 pipeline.",
+        "url": "http://arxiv.org/abs/2612.11580v1",
+        "published_date": "2026-12-07T17:55:53+00:00",
+        "updated_date": "2026-12-07T17:55:53+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.CV",
+            "stat.ML"
+        ],
+        "authors": [
+            "Shigui Li",
+            "Jian Xu",
+            "Wei Chen",
+            "Junmei Yang",
+            "Fei Wang",
+            "Daiguo Zhou",
+            "Delu Zeng"
+        ],
+        "tldr": "SADrift is an inference-time framework for few-step Flow Matching that improves generation quality by integrating velocity-history drift correction with calibrated stochastic refinement, requiring no retraining or additional NFEs.",
+        "tldr_zh": "SADrift 是一种用于少步 Flow Matching 的推理时框架，通过整合速度历史漂移校正和校准后的随机细化，在无需重训练或增加额外 NFE 的情况下显著提升了生成质量。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Learning from Relative Difficulty: Reducing the Sample-Noise Confound in Diffusion Models",
+        "summary": "Diffusion and flow matching models are trained using an absolute objective, where each sample's prediction is compared with its own regression target and the batch loss is the average of these errors. However, this objective does not capture how difficult one sample is relative to another. In diffusion training, the error also depends on the sampled noise level, so a high loss may reflect a challenging noise condition rather than a difficult sample. We find that, under matched noise conditions, relative differences in prompt or sample difficulty provide a clearer and more fine-grained training signal. Motivated by this observation, we introduce Relative Pairwise Bradley-Terry (RPBT), which adds a relative pairwise loss to the standard objective. We randomly pair samples within each minibatch, assigning both samples the same timestep but independent noise. For each pair, we compute the difference between their flow matching errors and normalize it by their average. The lower-error sample serves as a detached reference, while a Bradley-Terry-inspired logistic comparison emphasizes pairs with similar errors and gradually saturates as their gap grows, preventing large differences from dominating training. A single mixing coefficient balances the absolute and relative terms. Since RPBT operates directly on per-sample scalar losses, it can be applied to different prediction targets, architectures, and timestep-weighting schemes without changing the model or training pipeline. The proposed method adds only O(n) overhead and requires no additional forward passes. Experiments across 3 models and 5 datasets show that RPBT consistently improves FID, CLIP score and LPIPS over standard absolute-loss training.",
+        "url": "http://arxiv.org/abs/2612.11542v1",
+        "published_date": "2026-12-07T17:31:09+00:00",
+        "updated_date": "2026-12-07T17:31:09+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Aryan Das",
+            "Surjo Dey",
+            "Koushik Biswas",
+            "Shubham Kumar Nigam",
+            "Arnab Bhattacharya",
+            "Vinay Kumar Verma"
+        ],
+        "tldr": "The paper introduces Relative Pairwise Bradley-Terry (RPBT), a training objective for diffusion and flow matching models that uses relative sample difficulty comparisons to mitigate sample-noise confounds, improving generation quality with negligible overhead.",
+        "tldr_zh": "该论文提出了一种名为相对成对Bradley-Terry (RPBT) 的扩散模型训练目标函数，通过引入样本间的相对难度比较来缓解噪声混淆问题，在不增加额外计算负担的情况下提升了生成质量。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation",
+        "summary": "Image-to-3D scene generation must recover both object geometry and plausible spatial relations. A common diffusion-based pipeline, exemplified by SAM 3D, generates each object separately and assembles the results. This preserves local details, but the lack of strong scene-level constraints often causes floating objects, interpenetrations, missing contacts, or implausible relative scales. Inspired by human designers who plan a layout before placing assets, we introduce HoloCode, a code-centric multi-agent framework. Given a single image and 2D localization cues, a vision-language model (VLM)-based Arranger Agent predicts executable Blender Python layout code with object identities and 3D transforms. A Modeler Agent binds each object to geometry through asset retrieval or image-to-3D object generation, and a Refiner Agent renders the scene and edits the code from visual feedback. The code representation exposes object names, positions, rotations, and scales, making generated scenes editable and interpretable. We train the code-generating agents using Blender Python datasets built from SAGE and 3D-FRONT, then further optimize them with GRPO rewards for executability and spatial alignment. Experiments in in-domain and cross-domain settings show that HoloCode improves scene-level plausibility while preserving object fidelity. Project page is available at https://holocode3d.github.io/ .",
+        "url": "http://arxiv.org/abs/2612.11499v1",
+        "published_date": "2026-12-07T17:05:07+00:00",
+        "updated_date": "2026-12-07T17:05:07+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Hanlin Chen",
+            "Chung-Ching Lin",
+            "Yuyang Zhao",
+            "Dongyue Lu",
+            "Zhengyuan Yang",
+            "Xiaofei Wang",
+            "Kevin Lin",
+            "Zhendong Wang",
+            "Yu Yang",
+            "Lijuan Wang"
+        ],
+        "tldr": "HoloCode is a multi-agent framework that uses executable Blender Python code to bridge the gap between individual object generation and coherent 3D scene synthesis, ensuring structural plausibility through VLM-based layout planning.",
+        "tldr_zh": "HoloCode 是一个多智能体框架，利用可执行的 Blender Python 代码实现单图到 3D 场景的生成，通过 VLM 驱动的布局规划解决物体间物理关系和场景一致性问题。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "AVCache: Cross-Modal-Aware Diffusion Caching for Fast Audio-Video Generation",
+        "summary": "Audio-video diffusion transformers (AV-DiTs) generate video with synchronized audio, but sampling takes dozens of costly dual-stream passes. Training-free caching assumes a single modality, whereas an AV-DiT's streams interact at every block: caching one feeds stale features into the other. We present AVCache, exploiting the streams' compute asymmetry: audio, with negligible step latency, is computed every step, while caching targets the video stream. On skip steps, cached per-layer video-to-audio (V2A) attention residuals keep audio visually conditioned. Skips are gated by combining an online Kalman-filter estimate of video drift with Cross-Modal Coupling Invariance, our finding that cross-modal influence, relative to a modality's own change, depends only on the timestep and is calibrated once. At compute steps, AVCache periodically recomputes only AV-critical tokens, located via V2A attention, and fast-changing tokens. Experiments on LTX-2 and Ovi show substantial acceleration with negligible degradation in video quality, audio quality, and audio-visual alignment.",
+        "url": "http://arxiv.org/abs/2612.11383v1",
+        "published_date": "2026-12-07T16:13:36+00:00",
+        "updated_date": "2026-12-07T16:13:36+00:00",
+        "categories": [
+            "cs.SD",
+            "cs.CV"
+        ],
+        "authors": [
+            "Jiahao Tian",
+            "Qingsong Xie",
+            "Zhifeng Li",
+            "Chi Zhang"
+        ],
+        "tldr": "AVCache is a training-free acceleration framework for audio-video diffusion transformers that leverages compute asymmetry and cross-modal coupling insights to cache video streams while maintaining audio-visual synchronization.",
+        "tldr_zh": "AVCache 是一种针对音视频扩散模型的免训练加速框架，它利用计算不对称性和跨模态耦合机制，在保持音视频同步的前提下对视频流进行缓存加速。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "VidPhysOracle: Benchmarking Video World Models Against Physically Grounded Futures",
+        "summary": "Recent video generation and world models can synthesize visually compelling futures, yet their ability to capture real-world physics remains unclear. Existing physics evaluations largely rely on hand-crafted rules or learned judges, requiring the evaluator to infer what should physically happen. We introduce VidPhysOracle, a benchmark and physically grounded video dataset that evaluates generated futures against oracle trajectories produced by physical simulation. Rather than asking whether a video merely looks physically plausible, VidPhysOracle measures how closely its dynamics match a known physical evolution. The dataset covers diverse rigid-body, deformable/soft-body, and fluid systems with controlled initial conditions and corresponding simulated futures. To reduce the simulation-to-real visual gap, we construct physics-preserving photorealistic videos through appearance transformation while retaining the underlying geometry and motion. We further introduce a reference-based unified physical consistency score to quantify dynamic agreement beyond pixel-level similarity, and benchmark seven representative open-source video and world models under identical initial conditions. Beyond evaluation, VidPhysOracle provides physically valid future trajectories for physics-aware fine-tuning and post-training, enabling existing video models to improve physical consistency. Overall, VidPhysOracle offers a unified framework for evaluating, diagnosing, and improving the physical capabilities of video world models.",
+        "url": "http://arxiv.org/abs/2612.11319v1",
+        "published_date": "2026-12-07T15:36:42+00:00",
+        "updated_date": "2026-12-07T15:36:42+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yihan Su",
+            "Yuhao Quan",
+            "Xiaoyu Xiao",
+            "Haoran Zhang",
+            "Xubo Yang",
+            "Tao Huang",
+            "Wei Li"
+        ],
+        "tldr": "VidPhysOracle is a new benchmark and dataset that evaluates video world models against ground-truth physical simulations, providing both a consistency metric and a pathway for physics-aware model fine-tuning.",
+        "tldr_zh": "VidPhysOracle 是一个全新的基准测试与数据集，旨在通过对比物理仿真生成的基准轨迹来评估视频世界模型的物理一致性，并为物理感知的模型微调提供了支持。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Cross-Token Linear Adapter Modules for Efficient Text-to-Image Finetuning of Diffusion Transformers",
+        "summary": "Text-to-Image generation has evolved from GAN-based approaches to diffusion models, with Diffusion Transformers (DiTs) emerging as efficient alternatives to U-Net architectures. Despite their promise, parameter and computation efficient adaptation methods for DiTs remain underexplored, with LoRA-based adapters trailing full finetuning in our experiments. We address these limitations by introducing Cross-Token Linear Adapter Modules (CLAM), a plug-and-play framework compatible with any DiT backbone that enables efficient finetuning while preserving image quality. Building on principles from Linear Attention, CLAM adds a cross-token memory updated with the Gated Delta Rule, where each write corrects the memory by its own prediction error. We further propose Progressive Correction Guidance (PCG), which applies the same error correction across depth by reading the noise estimate of each late block through the model's fixed output head, adding no parameters. With it, CLAM at 12 sampling steps outperforms full finetuning at 20 steps in FID on all five datasets, a 40% reduction in denoising steps. Across five datasets, with three training runs each, CLAM achieves the best FID and CLIP Score against nine parameter-efficient baselines and full finetuning while training only 0.77% of the backbone's parameters, validating its efficacy for efficient DiT adaptation.",
+        "url": "http://arxiv.org/abs/2612.11251v1",
+        "published_date": "2026-12-07T15:04:55+00:00",
+        "updated_date": "2026-12-07T15:04:55+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI"
+        ],
+        "authors": [
+            "Aryan Das",
+            "Rini Smita Thakur",
+            "Vinod K. Kurmi",
+            "Vinay Kumar Verma"
+        ],
+        "tldr": "The paper introduces Cross-Token Linear Adapter Modules (CLAM), a parameter-efficient fine-tuning method for Diffusion Transformers that utilizes a Gated Delta Rule and Progressive Correction Guidance to surpass full fine-tuning performance with significantly reduced computational overhead.",
+        "tldr_zh": "本文提出了交叉标记线性适配器模块（CLAM），这是一种针对扩散Transformer的高效微调方法；通过引入门控增量规则和渐进式校正指导，CLAM在显著减少计算开销的同时，性能超越了全参数微调。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+        "summary": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
+        "url": "http://arxiv.org/abs/2612.11222v1",
+        "published_date": "2026-12-07T14:49:11+00:00",
+        "updated_date": "2026-12-07T14:49:11+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Hyunwook Choi",
+            "Jungho Lee",
+            "Hyunsung Kim",
+            "Dahyun Chung",
+            "Geon Yeong Park",
+            "Seungryong Kim",
+            "Jin-Hwa Kim",
+            "Dongyoon Han",
+            "Sangdoo Yun"
+        ],
+        "tldr": "Seoul Drive Model integrates city-scale traffic simulation with video generation to create a programmable world model that captures both the visual appearance and the dynamic, reactive behavior of traffic in real-world urban environments.",
+        "tldr_zh": "Seoul Drive Model 将城市级交通仿真与视频生成相结合，构建了一个可编程的世界模型，能够同时捕捉现实城市中街道的视觉外观和交通的动态交互行为。",
+        "relevance_score": 9,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SAIL-RL: Supervising Diffusion Reinforcement Learning with Agents in the Loop",
+        "summary": "Diffusion reinforcement learning (RL) improves image generation during post-training by using reward feedback to correct generation errors and enhance visual quality. Prior work has largely focused on reward models and optimization algorithms, while often relying on fixed, handcrafted training prompts and scoring criteria. Static supervision falls behind when training tasks no longer expose the model's errors or rubrics fail to distinguish them. To bridge this gap, we introduce SAIL-RL, a training-time harness for diffusion RL that uses rollout feedback to adapt training prompts and rubrics to the model's evolving weaknesses. To achieve this, SAIL-RL co-evolves Prompt Skills and Rubric Skills, reusable strategies for task construction and evaluation. The agent reviews groups of generated images alongside their question-level scores to decide which requirements future prompts should emphasize and which errors their rubrics should penalize. Experiments on FLUX.2 and Z-Image show that SAIL-RL consistently outperforms RL with fixed, handcrafted prompts and rubrics throughout training. With the same RL optimization algorithm, SAIL-RL achieves higher final scores on FLUX.2 than fixed supervision on both CVTG word accuracy (59.53 vs. 41.73) and GenEval2 GM (39.92 vs. 36.10), highlighting the potential of incorporating agents into the RL post-training loop.",
+        "url": "http://arxiv.org/abs/2612.11205v1",
+        "published_date": "2026-12-07T14:40:35+00:00",
+        "updated_date": "2026-12-07T14:40:35+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Junyi Wu",
+            "Yuchao Gu",
+            "Junyu Chen",
+            "Wenhang Ge",
+            "Song Han",
+            "Han Cai"
+        ],
+        "tldr": "SAIL-RL introduces an adaptive feedback loop for diffusion model reinforcement learning, using agent-driven prompts and rubrics that evolve alongside the model's performance to target emerging weaknesses.",
+        "tldr_zh": "SAIL-RL 提出了一种用于扩散模型强化学习的自适应反馈框架，通过引入智能体动态调整训练提示词和评估准则，以针对模型训练过程中的薄弱环节进行精准优化。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction",
+        "summary": "Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for native 1080p film production and world interaction. For planning, Omni-Agent adapts a community post-trained Qwen3.8-27B checkpoint via SFT and RLOO into our 27B Omni-Director, handling visual grounding, storyboarding, white-box 3D authoring, and closed-loop diffusion tool calling. For rendering, our 32B 50-block Omni-Base and 27B 42-block Omni-Flash share one end-to-end multimodal diffusion pipeline across text, image/video/audio references, body and hand pose, white-box 3D proxies, editing, native first-pass restoration, and bidirectional streaming with simulated history-error replay. Paired Reference-DINO bounding-box supervision, inverse-CFG training, and a T2V anchor mixture stabilize scaling and suppress pose and proxy leakage. To reach native HD without multi-step overhead, Omni-Refiner upgrades 756p drafts to 1080p in one forward pass while repairing white-box, pose, hand, and structural defects. A unified TDM and motion-region DMD distillation recipe accelerates both models, with Omni-Flash reaching 0.479 s latency on one H100 using a 3-step LoRA and Light-VAE, while aligning Omni-Director as the DiT's shared text encoder enables single-laptop deployment. Trained on ~190 TB of curated multimodal data and native-1080p repair pairs, Omni-Base ranks first on 432 WorldDraft conditions (66.81 overall, 82.64 realization, 78.44 persistence, 18.77 leakage), improves editing, reference generation, restoration, and visual reasoning, and directs a 12-shot, 120-second film. With bidirectional streaming and a 2B stereoscopic diffusion model, the system also supports interactive binocular 3D viewing on XR/VR displays.",
+        "url": "http://arxiv.org/abs/2612.11071v1",
+        "published_date": "2026-12-07T13:38:56+00:00",
+        "updated_date": "2026-12-07T13:38:56+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Xiaofeng Mao",
+            "Peijia Lin",
+            "Shaohao Rui",
+            "Yibo Zhang",
+            "Ruiyu Yan",
+            "Weijie Ma"
+        ],
+        "tldr": "LynnReal-Omni 2.0 introduces an agentic framework that integrates a 'Director' LLM for high-level planning with a unified diffusion pipeline to achieve native 1080p long-form film production and interactive world simulation.",
+        "tldr_zh": "LynnReal-Omni 2.0 提出了一种代理式多模态视频框架，通过“导演”大语言模型进行叙事规划，并结合统一扩散管线实现原生 1080p 长视频制作与交互式世界模拟。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 8,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "MSESpace: Benchmarking Multi-Shot Video Editing",
+        "summary": "Multi-shot video editing requires models to identify the intended edit scope, propagate changes across discontinuous target occurrences, and preserve unrelated content---capabilities not isolated by existing clip-level benchmarks. We introduce MSESpace, a benchmark comprising 560 human-verified source-video--instruction pairs across nine task families, spanning per-entity, global, and shot-specific complex edits. We further construct a real-source split with 270 annotated editing pairs to examine source-domain effects for a selected subset of systems. MSESpace provides shot-level annotations and a diagnostic protocol covering shot-count reliability, frame-level visual quality, edit success, cross-shot propagation, content preservation, and temporal-anchor fidelity. Evaluations of open- and closed-source systems show that visually plausible outputs often mask weak structural control: stronger edits can compromise preservation, while conservative edits remain incomplete or inconsistently propagated. MSESpace supports systematic diagnosis and development of more controllable multi-shot video editors. Project repository: https://github.com/1339354001/MSESpace.",
+        "url": "http://arxiv.org/abs/2612.10998v1",
+        "published_date": "2026-12-07T12:56:14+00:00",
+        "updated_date": "2026-12-07T12:56:14+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Jiayang Xu",
+            "Majun Zhang",
+            "Xiaoda Yang",
+            "Jinting Wang",
+            "Sashuai Zhou",
+            "Zehan Wang",
+            "Siyu Chen",
+            "Changhao Pan",
+            "Chenyuhao Wen",
+            "Fan Zhuo",
+            "Zhou Zhao"
+        ],
+        "tldr": "MSESpace is a comprehensive benchmark for multi-shot video editing that evaluates models on their ability to perform consistent, complex edits across discontinuous video segments, highlighting current limitations in structural control and content preservation.",
+        "tldr_zh": "MSESpace 是一个针对多镜头视频编辑的综合基准测试，旨在评估模型在非连续视频片段中执行复杂一致性编辑的能力，揭示了当前模型在结构控制和内容保持方面的不足。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Erasing the Haunt: Explicit Effect Attribution for Object Removal",
+        "summary": "Removing an object requires identifying its full visual footprint. Shadows and reflections can extend beyond its silhouette, while unrelated objects and their effects must remain intact. We introduce Explicit Effect Attribution (EEA), which models the selected instance's external effects separately from generative reconstruction. Given an image and an object mask, EEA uses object-conditioned relations over frozen multi-level DINOv3 features to associate scene evidence with the target. Scene-wide affinity complements these relations with distant appearance cues, while spatial refinement adjusts the predicted extent. Effect annotations and paired radiometric changes supervise the resulting external-effect field independently of image synthesis. The field, object mask, and a spatial margin define the editing region for a frozen generator; source compositing preserves content outside this region. On RemovalBench and RORD-Val, EEA with frozen FLUX.2 [klein] achieves PSNR scores of 27.66 dB and 26.24 dB, respectively. Controlled experiments on OBER-Test further show that accurate effect localization improves reconstruction quality while reducing background modification. To test reuse across generators, we transfer the same attribution checkpoint to frozen FLUX.1-Fill and improve reconstruction without retraining.",
+        "url": "http://arxiv.org/abs/2612.10996v1",
+        "published_date": "2026-12-07T12:54:22+00:00",
+        "updated_date": "2026-12-07T12:54:22+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Waikit Xiu",
+            "Qiang Lu",
+            "Junbiao Chen",
+            "Ziyu Lin",
+            "Zhiwei Chen",
+            "Xiying Li",
+            "Xinhu Zheng"
+        ],
+        "tldr": "EEA introduces a novel framework for object removal that explicitly models and attributes an object's external effects (like shadows and reflections) before performing image inpainting, leading to superior reconstruction accuracy and minimal background disturbance.",
+        "tldr_zh": "EEA 提出了一种对象移除框架，在图像修复前显式建模并归因对象的外部影响（如阴影和反射），从而实现了更高的重建精度并最大限度地减少了背景干扰。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Prior-informed Design: Text-to-Design Generation with Multimodal Priors",
+        "summary": "Graphic design generation from text has recently achieved remarkable progress, with various generative models being developed to synthesize visually appealing and editable designs. Existing models rely heavily on design data during training to acquire all the knowledge required for design generation and, therefore, suffer from the scarcity of high-quality layered data in the graphic design domain. In this paper, we present a data-efficient framework for graphic design generation, Prior-informed Design (PriDe), which effectively capitalizes on readily available design-related knowledge from two frozen pre-trained models: a large language model and a text-to-image model, instead of learning all design knowledge from scratch. To fully leverage multimodal priors from the pre-trained models, the proposed framework trains a generative model of residuals in a design latent space, where the residual is defined relative to an encoded prior design directly constructed using the pre-trained models. We condition the model on prior designs by decoupling multimodal design knowledge from them and augmenting the model tokens of a specific type with the most relevant knowledge.Through the effective use of pre-trained multimodal knowledge, our framework reduces the burden on the generator to learn rich design knowledge, thus achieving data efficiency: it allows us to train a strong design generative model using limited data. Our experiments show that our method outperforms existing open approaches and is better than proprietary models, despite being trained on only 10K layered designs. Furthermore, we show that our method can work reasonably well even in low-data regimes, demonstrating its superior data efficiency.",
+        "url": "http://arxiv.org/abs/2612.10989v1",
+        "published_date": "2026-12-07T12:48:31+00:00",
+        "updated_date": "2026-12-07T12:48:31+00:00",
+        "categories": [
+            "cs.GR",
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Shirong Yang",
+            "Ying Cao"
+        ],
+        "tldr": "PriDe is a data-efficient graphic design generation framework that utilizes pre-trained LLM and text-to-image models as multimodal priors to synthesize designs with minimal training data.",
+        "tldr_zh": "PriDe 是一种数据高效的图形设计生成框架，它利用预训练的大语言模型和文本到图像模型作为多模态先验，在极少训练数据的情况下实现高质量的设计生成。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Hands-on Policy Distillation for Diffusion",
+        "summary": "We study cross-space long-trajectory distillation, a setting that has received limited research attention despite its substantial potential to advance diffusion models across both pretraining and post-training. In this setting, diffusion students inherit generative skills from pretrained teachers while preserving their original sampling schedules. Nonetheless, backpropagating supervision from generated samples through long denoising trajectories remains challenging, as increasing computation alone does not ensure steady convergence, a limitation also well known in Reinforcement Learning (RL) when optimizing rewards on final outputs. We present Hands-on Policy Distillation (HOPD), which achieves stable learning even with a small backward budget by matching distributions in teacher space. At its core is Additive Jump Backpropagation (AJB), a novel method that approximates trajectory outputs with bounded error using sparsely selected rollout steps and propagates supervision through independent local gradients. Moreover, AJB extends to and improves conventional step distillation and RL. Experiments demonstrate effective knowledge transfer even between vastly different models, e.g., from 22B LTX-2.5 to a 1.3B Wan2.1 student. Notably, incorporating HOPD during pretraining boosts the GenEval score to 66.55% in just 9 additional GPU-hours, while standard pretraining from the same checkpoint hovers around 37.73% despite about ten times as much compute. Our project page is available at https://sressers.github.io/HOPD",
+        "url": "http://arxiv.org/abs/2612.10977v1",
+        "published_date": "2026-12-07T12:42:04+00:00",
+        "updated_date": "2026-12-07T12:42:04+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.CV"
+        ],
+        "authors": [
+            "Kuanning Wang",
+            "Tianyi Xu",
+            "Chuyu Shen",
+            "Shengqian Li",
+            "Yanwei Fu",
+            "Qi Dong",
+            "Xu Cai"
+        ],
+        "tldr": "The paper introduces Hands-on Policy Distillation (HOPD) and Additive Jump Backpropagation (AJB) to enable stable, cross-space long-trajectory distillation for diffusion models, significantly accelerating pretraining and improving generative quality.",
+        "tldr_zh": "本文提出了“Hands-on Policy Distillation (HOPD)”和“Additive Jump Backpropagation (AJB)”方法，实现了跨空间的扩散模型长轨迹蒸馏，在大幅提升生成质量的同时显著降低了预训练计算成本。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+        "summary": "While modern video editors reliably handle conventional spatial and appearance edits, even frontier closed-source systems struggle on harder tasks requiring temporal choreography, causal reasoning, or reference-guided structural transfer. End-to-end text-to-pixel editors entangle spatio-temporal planning with pixel synthesis, impeding multi-step motion and 3D physical changes from text alone. We present ProxyEditor, which decouples planning from rendering via executable 3D visual proxies: a multimodal coding agent plans timing, motion trajectories, physical contacts, and target geometry in explicit 3D code, rendering a proxy video conditioning a pretrained video generator for photorealistic, source-consistent synthesis. Rather than reconstructing full 3D scenes, which is redundant and cost-prohibitive for source-grounded editing, we leverage the source video's invariant appearance to model only the edit-local structural delta. We therefore design a structured Edit-Local Proxy Compiler via a plan-compile-verify-patch pipeline cutting proxy cost over 20x below full-scene reconstruction, paired with a video generator adapted for structural rendering. Trained solely on temporal corpus ProxyTemp-5K, ProxyEditor improves open-weight INT8 MiniMax-H3 on OmniEdit-Bench by 27.2% overall, 93.2% on temporal, and zero-shot by 45.8% on reasoning and 25.1% on reference, surpassing commercial editors including MiniMax-H3 (Proprietary), Wan 3.0, and Seedance 2.5. Rather than scaling multi-domain corpora per task, our results point to a modular paradigm where low-cost 3D programs handle open-world planning and a video generator learns general structural rendering once.",
+        "url": "http://arxiv.org/abs/2612.10888v1",
+        "published_date": "2026-12-07T11:47:50+00:00",
+        "updated_date": "2026-12-07T11:47:50+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI"
+        ],
+        "authors": [
+            "Yuanhong Zheng"
+        ],
+        "tldr": "ProxyEditor decouples video editing into planning and rendering by using executable 3D code-based proxies, enabling complex temporal and structural edits while maintaining high computational efficiency.",
+        "tldr_zh": "ProxyEditor 通过将视频编辑任务解耦为基于 3D 可执行代码的规划和渲染，实现了对复杂时序和结构性编辑的高效精准控制，显著优于现有的端到端生成模型。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Noise Forcing: Noise-Aware Teacher Supervision for Few-Step Visual Generation",
+        "summary": "Distribution Matching Distillation (DMD) enables efficient few-step visual generation by aligning student and target distributions. However, DMD suffers from a distribution mismatch between student-generated noisy states and the teacher's target noisy-state distribution. To address these issues, we first analyze the impact of distribution mismatch on DMD supervision and establish an upper bound on teacher prediction error that increases with the KL divergence between target and student noisy-state distributions. Motivated by this analysis, we propose Noise Forcing, a unified distillation framework that exploits the noise process for both teacher correction and supervision regulation. Specifically, Noise-Cycle Correction (NCC) performs local re-noising followed by teacher-guided recovery to reduce distribution mismatch while returning the teacher input to its original noise level. High-Noise Gating (HNG) selectively activates corrected DMD supervision in high-noise regions using an offline-calibrated threshold, while retaining adversarial supervision throughout the noise range. Extensive experiments on text-to-image and text-to-video generation demonstrate the effectiveness of Noise Forcing, achieving an FID of 15.83 (17.7% lower than DMD2) and a VBench total score of 85.25, with further improvements across different distillation frameworks.",
+        "url": "http://arxiv.org/abs/2612.10879v1",
+        "published_date": "2026-12-07T11:42:26+00:00",
+        "updated_date": "2026-12-07T11:42:26+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yijing Cui",
+            "Conglang Zhang",
+            "Zihao Yang",
+            "Zhanpeng Ouyang",
+            "Zhiyu Shen",
+            "Kaicheng Zhang",
+            "Yanqi Bao",
+            "Weiqiang Ren",
+            "Qian Zhang",
+            "Zhen Dong",
+            "Zhengqing Chen",
+            "Bin Wang"
+        ],
+        "tldr": "Noise Forcing introduces a unified distillation framework that mitigates distribution mismatch in few-step visual generation by using noise-aware teacher supervision and local re-noising techniques.",
+        "tldr_zh": "Noise Forcing 提出了一种统一的蒸馏框架，通过引入噪声感知教师监督和局部重新加噪技术，有效缓解了少步视觉生成中学生模型与教师模型之间的分布不匹配问题。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SeamPainter: Learning to Paint around Cutting Seam for Image Stitching",
+        "summary": "Seam cutting serves as an effective approach to eliminate parallax artifacts in image stitching, with the core goal being to find an optimally aligned path within the overlapping regions. However, this method is inherently limited by its reliance on the quality of image alignment. In complex scenes where perfect alignment is difficult to achieve, finding a seam that avoids all visual conflicts (\\textit{e.g.}, structural misalignment and color fluctuation) in warped images remains challenging. In this paper, we present a novel Stitch-and-Repair paradigm with \\textbf{SeamPainter}, a generative seam reconstruction model that synthesizes high-fidelity content on potential low-quality seam regions. It redirects the powerful priors of multimodal large language model (MLLM) into context-aware reconstruction of the seam regions. Furthermore, it incorporates hierarchical fine-grained guidance according to seam evaluation, enabling the model to reconstruct seam content while mitigating the introduction of hallucinations. To enable effective training, we construct a synthetic dataset, named \\textbf{SynSeam}, to simulate real-world seam-cutting failures. To achieve it, we first create perfectly stitched panoramas from perspective images and then deliberately inject seam-level artifacts, including structural misalignment and color fluctuation. This allows SeamPainter to master complex restoration strategies and the ability to maintain visual coherence across the seam regions. Compared with existing seamless stitching methods, SeamPainter demonstrates superior visual quality along the seam and can be flexibly integrated into various seam-cutting pipelines. The code and dataset are available at https://github.com/guanyu127/SeamPainter",
+        "url": "http://arxiv.org/abs/2612.10852v1",
+        "published_date": "2026-12-07T11:17:26+00:00",
+        "updated_date": "2026-12-07T11:17:26+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Lang Nie",
+            "Guanyu Chen",
+            "Yuzhu Tao",
+            "Yuan Mei",
+            "Bin Xiao"
+        ],
+        "tldr": "SeamPainter is a generative seam reconstruction model that leverages MLLM priors to repair visual artifacts in stitched images, effectively shifting from traditional alignment-based stitching to a 'Stitch-and-Repair' paradigm.",
+        "tldr_zh": "SeamPainter 提出了一种基于生成式 seam 重建的“拼接与修复”新范式，利用多模态大模型先验来修复图像拼接中的结构错位和颜色伪影。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "AnySyn: Making Unimodal Generators Any-to-Any Multimodal from Partially Observed Modalities",
+        "summary": "Clinical data are rarely complete across modalities. Sites follow different protocols and acquire only the sequences a clinical question needs. Each sample therefore observes only some modalities, and different datasets observe different ones. Prior methods cannot learn a joint model from such data. They train one generator per modality, require complete samples, or fix which modalities serve as inputs. We present AnySyn, which learns one joint generative model of all modalities from such partially observed data. The model performs any-to-any synthesis: given any subset of modalities, including the empty one, it generates the rest. AnySyn trains the joint model through its projections onto the modalities each sample observes. With lightweight modality attention layers, AnySyn reuses an existing unimodal generator, both its architecture and its pretrained weights, and thereby turns it into a joint multimodal one. On volumetric brain MRI, AnySyn learns 5 modalities from 2 large-scale datasets, MR-RATE and BraTS, in which no sample has all 5. It improves generation quality over independent unimodal generators and joint-modeling baselines, and a blinded user study with clinicians supports its realism. More importantly, it synthesizes modalities that a dataset never contains, such as SWI for BraTS and T1ce for MR-RATE. Its synthetic data also train brain-tumor segmentation better than those of other generators. Experiments on natural images indicate that it applies beyond medical imaging. Code and model weights are available through https://github.com/HINTLab/AnySyn.",
+        "url": "http://arxiv.org/abs/2612.10851v1",
+        "published_date": "2026-12-07T11:13:39+00:00",
+        "updated_date": "2026-12-07T11:13:39+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Guangyuan Li",
+            "Hongze Song",
+            "Shengbo Gao",
+            "Tianming Du",
+            "Shuai Ke",
+            "Yifan Li",
+            "Wei Zhao",
+            "Zhiming Cui",
+            "Jiancheng Yang"
+        ],
+        "tldr": "AnySyn is a novel framework that enables any-to-any multimodal synthesis from partially observed datasets by leveraging modality attention to adapt existing unimodal generators into a joint model.",
+        "tldr_zh": "AnySyn 提出了一种框架，通过引入模态注意力机制，能够利用部分观测数据训练生成模型，实现任意模态到任意模态的转换，并有效复用现有的单模态生成器。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs",
+        "summary": "Diffusion Transformers (DiTs) have strong generative capabilities, but their large parameter counts limit deployment efficiency. Existing depth-pruning approaches reduce model size by removing redundant Transformer blocks directly, often at the cost of degraded generation quality. We propose TinyLoop, a parameter-efficient framework that combines structured depth pruning with selective, weight-shared reuse of retained blocks to recover computational depth. Our key observation is that retained blocks exhibit different sensitivities to repeated execution. To exploit this heterogeneity, TinyLoop learns per-block execution counts through compute-aware loop allocation. We then fine-tune the looped student with intermediate feature distillation from the pretrained teacher to recover generation quality. We evaluate TinyLoop on DiT and JiT for class-conditional image generation and on Qwen-Image for text-to-image generation. Experiments show that TinyLoop reduces the parameter count of DiT-XL/2 by 49.6%, with FID-50K increasing from 2.27 to 2.76 on ImageNet $256\\times256$.",
+        "url": "http://arxiv.org/abs/2612.10823v1",
+        "published_date": "2026-12-07T10:53:13+00:00",
+        "updated_date": "2026-12-07T10:53:13+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Bochong Zhang",
+            "Peng-Tao Jiang",
+            "Chengcheng Liu",
+            "Bo Li",
+            "Bin Li",
+            "Xuhui Fan",
+            "Chi-Man Pun",
+            "Xiaodong Cun"
+        ],
+        "tldr": "TinyLoop is a parameter-efficient framework for Diffusion Transformers that prunes redundant blocks and implements compute-aware weight-shared looping to maintain generation quality with significantly fewer parameters.",
+        "tldr_zh": "TinyLoop 是一种针对扩散 Transformer（DiT）的高效参数框架，通过剪枝冗余块并引入权重共享的循环执行机制，在大幅降低参数量的同时保持了生成质量。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SafeSG: Detect Late, Repair Early with Scene Graphs for Safer Next-Scale Autoregressive Image Generation",
+        "summary": "Open-weight text-to-image models can be prompted to produce harmful images, such as graphic violence or nudity, and making them safer without degrading what they draw remains hard. Existing defenses erase unsafe concepts, steer sampling or fine-tune on safety data, but they often remove only part of the harm or alter the scene well beyond it. Even methods that localize their edits do not say which objects made an image harmful, so their repairs cannot be checked and training cannot focus on the content that caused the harm. We propose SafeSG, a two-part method for next-scale autoregressive models. Both parts use a scene graph read from the model's own intermediate previews, with each object scored for harm. Scene-Rewind repairs a generation while it runs. We find that in these models harm is decided early but revealed late: a vision-language judge detects it reliably only midway through generation, when rewinding a little no longer removes it. Scene-Rewind therefore checks for harm at that midway point, rewrites the scene description from the graph and regenerates from an early scale. Scene-Graph Repair Tuning (SGRT) then fine-tunes the model on these repairs inside the graph-flagged regions, so that it draws less harm and repairs succeed sooner. On held-out violent prompts, SafeSG cuts the harmful outputs of Infinity-8B from 98% to 8-14%, well below the best published methods, without harming benign prompts or image quality; on adult art-study prompts, it reduces detected nudity from 62% to 1%. Scene graphs thus make it possible to detect, repair and train against harm at the level of the objects that cause it, with every change open to inspection. Code and resources: https://samarthraina.github.io/SafeSG/",
+        "url": "http://arxiv.org/abs/2612.10820v1",
+        "published_date": "2026-12-07T10:50:51+00:00",
+        "updated_date": "2026-12-07T10:50:51+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+        ],
+        "authors": [
+            "Samarth Raina",
+            "Renjith Prasad Kaippilly Mana",
+            "Aayush Ranjan",
+            "Nasrin Imanpour",
+            "Jayin Khanna",
+            "Suranjana Trivedy",
+            "Amitava Das",
+            "Amit Sheth"
+        ],
+        "tldr": "SafeSG improves safety in autoregressive image generation by using intermediate scene graph analysis to detect harmful objects early and trigger specific scene rewinds or targeted fine-tuning.",
+        "tldr_zh": "SafeSG 通过利用中间场景图分析来早期检测有害对象，并触发针对性的场景重绘或微调，从而显著提升了自回归图像生成模型的安全性。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "StudentProbe: What Survives Distillation in Training-Free Video Diffusion Acceleration",
+        "summary": "Video generation is increasingly served by distilled students---few-step and autoregressive models that produce a clip in a handful of network calls---yet the training-free accelerators deployed on them, from feature caches to sparse attention, were designed and calibrated on 30--50-step teachers. Whether these accelerators survive distillation has so far been assumed rather than measured. We introduce StudentProbe, to our knowledge the first protocol that measures each student against its own teacher under controlled conditions: at matched noise level, on the states the student actually visits and on one GPU type, with predictions registered before held-out tests on a new family, scale, prompt set and GPU. Recent work concludes that distillation leaves little redundancy or sparsity to exploit; StudentProbe shows the opposite at the level of the network: students keep their teachers' attention concentration and features. What changes is the sampling grid, whose few wide steps remove step-to-step redundancy and amplify early errors, and the system, where the decoder and the attention kernel now cap the gain. This single picture explains why cache signals calibrated on teachers mis-rank the steps a student can skip, and why block-sparse attention over position blocks, even with oracle selection or compensation, drifts further than running one step fewer at equal latency. StudentProbe replaces teacher-side calibration with a few minutes of measurement on the student that predicts the speedup and the lowest-drift skip positions; guided by it, released components set a reference point of 2.5--3.5$\\times$ end to end on four students, at a measured cost in motion (all four) and aesthetics (three) on untouched prompts. We will release StudentProbe and its full registration record.",
+        "url": "http://arxiv.org/abs/2612.10628v1",
+        "published_date": "2026-12-07T08:53:29+00:00",
+        "updated_date": "2026-12-07T08:53:29+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Runguo Li",
+            "Zhixuan Liang",
+            "Xuhan Sheng",
+            "Hongye Yang",
+            "Dezhen Lu",
+            "Chuangqi Li",
+            "Fei Shen",
+            "Chuang Yang",
+            "Xiaoshuai Hao",
+            "Li Zhang"
+        ],
+        "tldr": "StudentProbe is a novel diagnostic protocol that reveals distilled video diffusion models retain structural similarities to teachers, enabling more effective, student-specific training-free acceleration.",
+        "tldr_zh": "StudentProbe 是一种新型诊断协议，揭示了蒸馏后的视频扩散模型在结构上仍保留了教师模型的特征，从而能够实现更有效的、针对学生模型的无训练加速。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 8,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Factor Forcing: Distillation Beyond Teacher Matching for Streaming Talking Avatars",
+        "summary": "Current video distillation methods match the generation behavior of a large diffusion teacher with a few-step student. For streaming talking avatars, however, teacher matching alone does not explicitly enforce the task properties required at deployment: the student may produce speech-inconsistent lip motion or lose the identity specified by the reference image during autoregressive rollout. To address the issue, we introduce Factor Forcing, a distillation framework that augments teacher matching with explicit target-factor supervision for lip synchronization and identity preservation. However, directly applying pretrained pixel-space models such as SyncNet and ArcFace would require decoding predicted videos through a heavyweight VAE during optimization, which is computationally expensive and memory-intensive. We therefore introduce Latent Factor Proxies (LFPs), lightweight vision transformers trained to approximate these task-specific representations directly from video latents. The frozen proxies provide differentiable factor supervision while avoiding pixel-space decoding in the generator training loop, thus provide high fidelity while being efficient. Experiments show that, at the 1.3B scale, Factor Forcing improves the reported task-fidelity metrics over the same-scale state-of-the-art baselines and the 14B generative teacher, while improving frame-level perceptual quality over the same-scale baseline. Compared with larger 14B avatar models, it achieves competitive task fidelity with less than 1/10 of their per-frame inference latency. Ablations further indicate that ODE warmup is an important stage for acquiring audio-conditioned lip dynamics, whereas DMD-side lip supervision mainly preserves them during self-forced adaptation.",
+        "url": "http://arxiv.org/abs/2612.10571v1",
+        "published_date": "2026-12-07T08:08:11+00:00",
+        "updated_date": "2026-12-07T08:08:11+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Zhizhuo Yin",
+            "Yuyang Wang",
+            "Pan Hui"
+        ],
+        "tldr": "Factor Forcing improves streaming talking avatar distillation by introducing Latent Factor Proxies, enabling efficient, task-specific supervision (lip-sync and identity) directly in latent space without expensive pixel-space decoding.",
+        "tldr_zh": "Factor Forcing 提出了一种针对流式数字人生成的蒸馏框架，通过引入“潜在因子代理”(Latent Factor Proxies)，在无需昂贵的像素空间解码的情况下，实现了高效的唇形同步与身份保持监督。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation",
+        "summary": "Image-to-video (I2V) generation predicts how a scene evolves from an image and a text prompt. Current I2V models often generate incorrect motion despite realistic frames. On PisaBench, objects generated by Wan2.2-I2V-A14B take a median of 1.60,s to fall half of the real drop, against 0.23,s in the real videos. Five open-source models show three further failures: Inertia, ignoring opposite prompts; Confabulation, inventing hands or objects; and Entanglement, coupling camera and object motion. We attribute all four to one missing decision: no component explicitly decides which object moves and where it goes. MoPlan makes this decision before generating pixels. Stage 1 predicts a motion plan: the displacement of every first-frame object over four seconds in first-frame coordinates without camera motion. It learns from measured real motion, simulated motion and counterfactual pairs in which only the text decides which object moves. Stage 2 fine-tunes a video generator to follow measured plans, and Stage 3 adapts it to predicted plans with a trajectory reward. Under the same generation protocol, MoPlan cuts the half-fall time of Wan2.2-I2V-A14B from 1.60,s to 0.28,s and raises its Physics-IQ Verified score from 31.8 to 41.4, the highest among the methods we compare. It also improves \\wanA on RigidBench and leads Morpheus in physical invariance (0.781).",
+        "url": "http://arxiv.org/abs/2612.10531v1",
+        "published_date": "2026-12-07T07:44:10+00:00",
+        "updated_date": "2026-12-07T07:44:10+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Ruoliu Yang",
+            "Baiang Li",
+            "Xin Lin",
+            "Wei Xiong",
+            "Felix Heide"
+        ],
+        "tldr": "MoPlan improves physical consistency in image-to-video generation by decoupling motion planning from pixel synthesis, ensuring specific object movements are decided before frame generation.",
+        "tldr_zh": "MoPlan 通过在像素生成前先规划物体运动，解决了视频生成中常见的物理一致性差的问题，显著提升了生成视频的动力学真实感。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "CoordAE: Representing Images as Coordinates for $E^4$fficient Reconstruction and Generation",
+        "summary": "Diffusion transformers have advanced image generation through scalable architectures, improved learning objectives, and representation alignment. However, preserving more image detail in higher-dimensional latents can make their distributions harder to learn, while compensating with larger generators and longer training increases computational cost. This trade-off motivates image representations that support expressive decoding with compact generative variables. We introduce CoordAE, an image autoencoder that represents images as continuous sampling coordinates in shared learned feature grids. A flow-based Diffusion Transformer generates the coordinates, after which local bilinear interpolation constructs features for image decoding. This design places grid-based feature construction outside the iterative generative process and allows decoding features to expand without increasing the coordinate dimension. Multiple grid reads provide feature capacity at a fixed coordinate budget, while Gaussian coordinate perturbation trains reconstruction around encoded sampling locations. We examine the resulting quality--resource trade-offs through an $E^4$ perspective covering representation size, generator parameter count, training budget, and sampling cost. Reconstruction and generation ablations support the proposed design, complemented by visualizations of sample evolution during training. On ImageNet at $256^2$ resolution, CoordAE achieves a gFID of 1.67 with a 130M generative model and gFID of 1.45 with only 10 steps of sampling.",
+        "url": "http://arxiv.org/abs/2612.10521v1",
+        "published_date": "2026-12-07T07:36:51+00:00",
+        "updated_date": "2026-12-07T07:36:51+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI"
+        ],
+        "authors": [
+            "Weichen Yang",
+            "Sifan Zhou",
+            "Yiwei Gao",
+            "Linrui Xu",
+            "Ping Nie",
+            "Xin Meng",
+            "Ming Li",
+            "Richard Yu"
+        ],
+        "tldr": "CoordAE introduces a coordinate-based image autoencoder that separates feature construction from the generative process, enabling high-fidelity image generation with compact latent representations and significantly reduced sampling steps.",
+        "tldr_zh": "CoordAE 提出了一种基于坐标的图像自动编码器，将特征构建过程从生成模型中剥离，实现了在紧凑潜在表示下高质量的图像生成，并显著降低了采样步骤。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "EVFGen: Enhancing E-commerce Visual Effects in Video Generation via Reinforcement Learning",
+        "summary": "Recent advances in video generation have achieved remarkable visual fidelity in open-domain scenarios. However, e-commerce visual effects (EVF) videos introduce commercial constraints beyond visual realism, requiring persistent product identity, stable text rendering, and coherent yet persuasive motion design. These constraints reveal a mismatch between reconstruction-based training objectives and the multi-dimensional requirements of EVF videos, which cannot be fully addressed by supervised fine-tuning alone. We present EVFGen, a reinforcement learning framework for enhancing e-commerce visual effects in video generation. The key idea is to model commercial video quality through a set of human-aligned reward components. Specifically, we introduce three complementary rewards: $\\textit{Identity Consistency Score}$ to quantify temporal product fidelity, $\\textit{Visual Text Score}$ to measure text accuracy and stability, and $\\textit{Creativity Coherence Score}$ to evaluate visual narrative evolution under commercial constraints. These reward components jointly characterize the core dimensions of EVF and provide direct optimization signals without training an additional reward model. We integrate them into a Group Relative Policy Optimization (GRPO) framework, enabling stable and scalable policy updates for diffusion-based video models. Extensive experiments show that EVFGen improves product consistency, text stability, and creative coherence while preserving general visual quality. Human studies further validate the alignment between the proposed rewards and user preferences, demonstrating the effectiveness of reward-driven optimization for real-world e-commerce video generation.",
+        "url": "http://arxiv.org/abs/2612.10496v1",
+        "published_date": "2026-12-07T07:25:44+00:00",
+        "updated_date": "2026-12-07T07:25:44+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Run Ling",
+            "Jing Wang",
+            "Jian Lu",
+            "Ao Ma",
+            "Ke Cao",
+            "Wei Feng",
+            "Zhanjie Zhang",
+            "Hao Wang",
+            "Jinghe Hu",
+            "Guibing Guo"
+        ],
+        "tldr": "EVFGen introduces a reinforcement learning framework using multi-dimensional human-aligned rewards to improve product identity, text stability, and creative coherence in e-commerce video generation.",
+        "tldr_zh": "EVFGen 提出了一种基于强化学习的视频生成框架，通过引入多维度的对齐奖励机制，显著提升了电商视频中的产品一致性、文本稳定性和创意连贯性。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers",
+        "summary": "Tuning-free customized generation has gained popularity for its efficiency, particularly with the rise of rectified flow transformers. However, it often suffers from semantic inconsistency, degrading both concept fidelity and prompt alignment. We attribute this failure to their tendency for inference-time superficial feature fusion, which is intrinsic to the tuning-free paradigm. In this paper, we propose SemanticFlow for semantically consistent tuning-free customization, introducing explicit semantic control to jointly enhance concept fidelity and prompt alignment. SemanticFlow operates through a cohesive \"perceive-and-manipulate\" mechanism for aligned fusion of visual and textual features at the early denoising stage. Specifically, we first devise lightweight semantic token streams as run-time probes to accurately perceive the spatial responses of the target semantics. We then formulate semantic manipulation as an energy-guided rectification of these semantic responses within the rectified flow framework, steering the generation process toward the desired outcome. Experiments demonstrate that SemanticFlow improves the trade-off between concept fidelity and prompt alignment in previously challenging scenarios, effectively enabling semantically-consistent customization.",
+        "url": "http://arxiv.org/abs/2612.10450v1",
+        "published_date": "2026-12-07T06:48:31+00:00",
+        "updated_date": "2026-12-07T06:48:31+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Jian Jin",
+            "Kai Zhang",
+            "Zhenyong Fu",
+            "Jian Yang"
+        ],
+        "tldr": "SemanticFlow introduces a 'perceive-and-manipulate' mechanism to improve semantic consistency and concept fidelity in tuning-free rectified flow transformers by using lightweight semantic probes and energy-guided rectification.",
+        "tldr_zh": "SemanticFlow 提出了一种“感知与操纵”机制，通过轻量级语义探测器和能量引导的校正方法，解决了基于 Rectified Flow Transformer 的免微调生成中的语义一致性与概念保真度问题。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery",
+        "summary": "Subject-driven image generation is a core need in commercial production. While recent image generation and editing models can produce realistic commercial imagery, their outputs are often unusable in practice due to inconsistent fine-grained subject details such as logos, text, and materials. We therefore treat subject correction as a problem in its own right. Given a generated image with acceptable layout, pose, and background, we refine only the subject-specific errors, guided by a reference. We argue that what matters is not architecture but supervision data: what a model should correct and preserve can be shaped directly through how its training data is built. We propose a reusable triplet data construction paradigm that organizes heterogeneous sources into a unified supervision format. This formulation enables a lightweight post-hoc refiner to learn both reference-guided subject correction and preservation of accepted scene content. We instantiate the refiner using an existing OminiControl/FLUX.1-dev backbone with LoRA, without task-specific modules, auxiliary losses, or inference-time spatial guidance. Experiments on controlled test cases and real upstream-generator failures show that domain-aligned triplet supervision yields the best foreground correction while keeping background drift comparable to mask-restricted methods, across product appearance, transparent objects, and illumination mismatch.",
+        "url": "http://arxiv.org/abs/2612.10368v1",
+        "published_date": "2026-12-07T05:25:39+00:00",
+        "updated_date": "2026-12-07T05:25:39+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Qiqi Gao",
+            "Jiafeng Mao",
+            "Xingchao Yang"
+        ],
+        "tldr": "This paper introduces a post-hoc, reference-guided refinement framework for commercial image generation that uses a novel triplet data construction paradigm to correct subject-specific errors without requiring task-specific modules.",
+        "tldr_zh": "本文提出了一种针对商业图像生成的后处理优化框架，通过创新的三元组数据构建范式，在无需特定模块的情况下，实现对生成图像中主体细节（如Logo、材质）的精准修复。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SemWM: Data-Efficient Streaming World Models with Semantic Action Priors",
+        "summary": "Building interactive streaming world models typically requires large-scale action-labeled data and dedicated control branches trained from scratch. Meanwhile, converting an offline model to a few-step streaming generator under lightweight fine-tuning easily degrades model performance. We present SemWM, which builds first-person and third-person four-step streaming world models on the frozen MiniMax-H3 backbone with roughly 10K labeled clips each. To better use the pretrained text-following prior, we initialize a learnable semantic action bank from motion-descriptive sentences and optimize it jointly with attention LoRA during offline training. We introduce full-clip block-wise causal attention, a sliding-window KV cache, and a first-chunk attention sink in stages to prevent simultaneous changes in causal direction and history truncation from degrading control. We then apply online causal consistency distillation and autoregressive distribution matching distillation to obtain a four-step streaming generator. Action-control and VBench evaluations on held-out test sets show that both models achieve reliable action following, smooth switching, and consistent visual quality at four denoising steps. Ablations confirm that semantic initialization and joint updates are essential for data-efficient control. Under the same training budget, staged streaming adaptation outperforms direct sliding-window training on both interactive control and visual quality. These results suggest that language-guided action conditioning and staged streaming adaptation can effectively turn pretrained video models into streaming world models under low data and parameter budgets. Project page, code, and model weights are available at https://liyuyao1216.github.io/SemWM/.",
+        "url": "http://arxiv.org/abs/2612.10366v1",
+        "published_date": "2026-12-07T05:24:36+00:00",
+        "updated_date": "2026-12-07T05:24:36+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yuyao Li",
+            "Ziyang Zhang",
+            "Yubin Jing",
+            "Haofan Wang",
+            "Yichen Gong"
+        ],
+        "tldr": "SemWM introduces a data-efficient approach to building streaming world models by leveraging a frozen video backbone, semantic action priors, and staged distillation to achieve high-quality, actionable video generation with minimal training data.",
+        "tldr_zh": "SemWM提出了一种构建流式世界模型的高效方法，通过利用冻结的视频骨干网络、语义动作先验及分阶段蒸馏技术，仅需少量标注数据即可实现高质量、可控的实时视频生成。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Source Motion Forcing for Trajectory-Consistent Causal Video Generation",
+        "summary": "Block-causal autoregressive (AR) video diffusion is widely adopted for streaming generation and world modeling because it pairs parallel teacher-forcing flow matching (FM) during training with key-value (KV) caching at inference. However, FM supervises denoising only at noisy future destinations, propagating gradients to clean historical object tokens solely through cross-chunk attention and leaving the source states that write the KV cache without direct motion supervision. Analyzing cached representations shows that future displacement emerges in intermediate clean-history states upstream of KV routing. We therefore propose Source Motion Forcing (SMF), which attaches a lightweight, training-only head to directly regress next-chunk 2D displacements from intermediate clean-history object tokens, overcoming indirect cross-chunk credit assignment with zero inference overhead. On pretrained Wan2.1, SMF accelerates convergence to match 70-epoch FM by epoch 50, raises five-epoch parabolic test accuracy from 37.99% to 48.32% (reducing latent prediction MSE by 24.8%), and lowers rollout trajectory error in 3D billiards over FM and geometry attention distillation across multi-seed evaluations.",
+        "url": "http://arxiv.org/abs/2612.10325v1",
+        "published_date": "2026-12-07T04:39:05+00:00",
+        "updated_date": "2026-12-07T04:39:05+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Kai Wu",
+            "Lesi Wei",
+            "Xinji Tan",
+            "Shuning Jia",
+            "Jiabo Zhan",
+            "Hao Yu",
+            "Chun Yuan"
+        ],
+        "tldr": "The paper introduces Source Motion Forcing (SMF), a training-only mechanism that improves causal video generation by directly supervising intermediate clean-history object tokens to predict future displacements, significantly enhancing trajectory consistency and convergence speed.",
+        "tldr_zh": "该论文提出了源运动强制（SMF）方法，通过在训练阶段引入辅助损失函数直接监督中间状态的位移预测，有效解决了因果视频生成中轨迹一致性不足的问题，并显著提升了收敛速度。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "TianMu-Video: Advancing the Quality-Cost Pareto Frontier in E-Commerce Video Generation",
+        "summary": "Scalable e-commerce video generation requires product fidelity, faithful demonstrations, and accurate selling-point communication at sustainable cost. We present TianMu-Video, a framework combining model-aware agent design with domain post-training. Production configurations pair native multi-shot or image-assisted shot-by-shot generation with fixed workflows or adaptive execution. For LTX and H3, post-training combines supervised fine-tuning, preference and reward optimization, and few-step distillation using curated livestream footage and scenario-driven synthetic data. Human evaluation on matched production requests found 91.8% of TianMu-Video outputs usable, compared with 95.0% for Seedance 2.0, while its mean end-to-end cost per 20-second video was approximately 1/155 as high. In a separate blinded comparison under matched generation conditions, reviewers preferred the final post-trained generator over its base checkpoint in 76.4% of the 263 pairs with a decisive preference. This technical report documents the production strategies, training practices, and evaluation methodology underlying this quality-cost trade-off.",
+        "url": "http://arxiv.org/abs/2612.10308v1",
+        "published_date": "2026-12-07T04:25:41+00:00",
+        "updated_date": "2026-12-07T04:25:41+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            " TianMu Team",
+            "Qi Wang",
+            "Hairui Peng",
+            "Junhan Liu",
+            "Mengze Wei",
+            "Libin Ma",
+            "Baokun Pan",
+            "Xing Gao"
+        ],
+        "tldr": "TianMu-Video is a production-focused framework that optimizes e-commerce video generation by combining model-aware agents, domain-specific post-training, and distillation to achieve high-quality results at a significantly reduced cost compared to industry benchmarks.",
+        "tldr_zh": "TianMu-Video 是一个面向电商视频生成的生产框架，通过结合模型感知代理设计、领域微调及模型蒸馏技术，在保持高质量的同时大幅降低了生成成本。",
+        "relevance_score": 10,
+        "novelty_claim_score": 7,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Evaluating Physics Evolution Ability of World Models: Benchmark, Criteria, and Rectification",
+        "summary": "Recent advances in world models have significantly improved their ability to model physical state evolution. Predictive models forecast future physical states from historical observations, and generative models depict evolving states through video generation conditioned on prompts. However, these models often produce physically implausible results with incoherent object states and unrealistic interaction responses, and existing benchmarks are unable to effectively identify these two failure modes. To mitigate this limitation, we introduce PhyEvo-Bench, a Physical State Evolution Benchmark that evaluates whether object states evolve in a physically plausible way based on the proposed two key criteria: State Persistence (SP) and Interaction Evolution (IE). SP tests whether objects maintain coherent states across representative motion and occlusion scenarios, while IE tests whether object states respond plausibly to interaction conditions. Pilots on 18 predictive and generative models show that physically implausible states occur frequently, especially after occlusion and at the beginning of interaction. We therefore propose History-Guided State Rectification (HSR), a training-free method that leverages reliable early states to guide the rectification of later implausible states. Extensive experiments demonstrate that PhyEvo-Bench and HSR drive advances in modeling physically plausible state evolution, paving the way for more reliable and physically grounded world modeling.",
+        "url": "http://arxiv.org/abs/2612.10183v1",
+        "published_date": "2026-12-07T01:51:18+00:00",
+        "updated_date": "2026-12-07T01:51:18+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Liming Wan",
+            "Lisheng Wen",
+            "Lei Zhang"
+        ],
+        "tldr": "PhyEvo-Bench introduces a systematic evaluation framework for physical state evolution in world models, accompanied by a training-free rectification method (HSR) to improve physical plausibility in video generation.",
+        "tldr_zh": "本文提出了PhyEvo-Bench基准以评估世界模型中的物理状态演化能力，并引入了无需训练的状态修正方法（HSR），旨在提升视频生成模型中物理状态的连贯性与真实性。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Temporally Rotated Contrast Guidance for Text-to-Video Diffusion Models",
+        "summary": "Text-to-video models can generate high-quality individual frames, yet the resulting videos can exhibit temporal inconsistencies or limited motion. Training-free contrast guidance compares the model's prediction with that of a weakened copy of the model and adds the difference on top of classifier-free guidance (CFG). However, the contrast term alters both the direction and the magnitude of the guidance across frames. The direction change carries useful temporal information, but the magnitude change moves the guidance away from the tuned CFG strength, which may cause flicker or near-static videos. Lowering the contrast weight does not solve this, since it weakens both changes together. We propose Temporally Rotated Contrast Guidance (TRCG), which keeps the direction change and removes the undesired magnitude change. At each denoising step, TRCG takes the direction of the guidance across frames from contrast guidance, rescales it to the magnitude of CFG, and keeps CFG's component shared by all frames. TRCG has a closed form and adds no new hyperparameters. On three text-to-video models (Wan 2.1, HunyuanVideo 1.5 and CogVideoX1.5), TRCG improves both temporal consistency and motion over CFG, and scores higher than additive contrast guidance on most metrics. These gains require only 7-9% extra generation time.",
+        "url": "http://arxiv.org/abs/2612.10182v1",
+        "published_date": "2026-12-07T01:50:20+00:00",
+        "updated_date": "2026-12-07T01:50:20+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Dongze Wu",
+            "Litong Liu",
+            "Hongyu Xue",
+            "Jing Qi",
+            "Xuanzhou Chen"
+        ],
+        "tldr": "Temporally Rotated Contrast Guidance (TRCG) improves video generation consistency and motion by decoupling directional temporal signals from contrast guidance while preserving the magnitude of standard classifier-free guidance, requiring no new hyperparameters.",
+        "tldr_zh": "Temporally Rotated Contrast Guidance (TRCG) 通过将对比引导中的方向性时序信息与分类器自由引导（CFG）的幅值解耦，在无需新增超参数的情况下提升了视频生成的时序一致性与运动幅度。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Global Time, Local Blocks: Generating Minute-Long Videos from Action Schedules",
+        "summary": "Generating long videos from action schedules requires each action to occur within its prescribed interval, preserve intended overlaps with other actions, and remain attached to the correct participant throughout a minute-long rollout. Rolling video generators receive only a single prompt or a sequence of prompt switches, while interval-conditioned models are limited to short bidirectional clips. We introduce TimeWeave, which generates long videos from explicit event timelines with a few-step causal generator distilled on 10-second sequences. Two parameter-free conditioning mechanisms connect this short-sequence training to minute-long inference. Rolling Timeline Conditioning (RTC) supplies each generation block with the actions whose intervals intersect a window around it, keeping their original intervals on a global timeline so that ongoing and concurrent actions are neither clipped nor rescaled. Global Context Anchoring (GCA) keeps scene and identity descriptions untimed and lets them share one softmax with the interval-conditioned actions, so persistent context remains available throughout the rollout. On 128 one-minute event timelines, TimeWeave achieves the best scores on all automatic metrics, improving the Temporal-Following Score from 0.564 to 0.610 and temporal localization mIoU from 0.200 to 0.251 over the strongest baseline, and human raters rank it above Self-Forcing and LongLive in event fulfillment, timing, continuity, and visual quality. Code and video examples are available at https://vibe-hust.github.io/timeweave_page/.",
+        "url": "http://arxiv.org/abs/2612.10133v1",
+        "published_date": "2026-12-07T00:10:55+00:00",
+        "updated_date": "2026-12-07T00:10:55+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yang Chen",
+            "Chengsong Qu",
+            "Runting Li",
+            "Xuemei Zhou",
+            "Teng Long",
+            "Vincent Tao Hu"
+        ],
+        "tldr": "TimeWeave is a video generation framework that uses Rolling Timeline Conditioning and Global Context Anchoring to produce consistent, minute-long videos from explicit event schedules, outperforming existing autoregressive models.",
+        "tldr_zh": "TimeWeave 是一种视频生成框架，通过“滚动时间轴调节”和“全局上下文锚定”技术，能够根据明确的事件表生成长达一分钟且逻辑连贯的视频，性能优于现有的自回归模型。",
+        "relevance_score": 10,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions",
+        "summary": "An ophthalmic examination records several 2D modalities, an OCT volume and the en-face image registered to it. Clinicians often read several of these images together. However, existing generative models handle one modality or dimensionality at a time, and none generates a volume together with its en-face image. We present SynOphsis, a unified ophthalmic generative model built on a joint token space for 2D images and 3D volumes. Shape-specific patch embedders place the latents of one frozen autoencoder on a common token grid, so a single stochastic-interpolant transformer denoises a volume and its en-face image as one self-attention sequence. Conditioning is thus a mask over this sequence, so any subset of the images can condition the others. One checkpoint therefore covers eleven 2D modalities, three volume protocols, completion from sparse observations, and generation conditioned on a paired image, modality and device. In contrast, each conditioning baseline carries a module built for one task family. On the tasks these baselines support, SynOphsis keeps their volumetric reconstruction accuracy, and joint tokenization adds under 0.01% of the parameters. Our SiT-based 3D-aware architecture also improves volume generation, and given the same observed B-scans, SynOphsis exceeds the retrained 3D latent diffusion baseline by 3.39 dB PSNR on average. On held-out internal OCT volumes, SynOphsis lowers FVD from that baseline's 56.2 to 32.9, near the real-data floor of 29.5. A volume and en-face image that SynOphsis generates together show the same eye, matching through their vessels with AUROC 0.896, against 0.973 for acquired pairs. A disease classifier trained only on SynOphsis volumes matches one trained on as many acquired volumes in five of six evaluations. Adding SynOphsis volumes raises the classifier's internal AUROC from about 0.59 to 0.76-0.83 when acquired volumes are scarce.",
+        "url": "http://arxiv.org/abs/2612.10113v1",
+        "published_date": "2026-12-06T23:45:40+00:00",
+        "updated_date": "2026-12-06T23:45:40+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+        ],
+        "authors": [
+            "Yuekai Xu",
+            "Zixuan Liu",
+            "Aaron Honjaya",
+            "Yue Wu",
+            "Linda Shapiro",
+            "Naoto Usuyama",
+            "Sheng Zhang",
+            "Guanghui Qin",
+            "Tristan Naumann",
+            "Aaron Lee",
+            "Hoifung Poon",
+            "Sheng Wang"
+        ],
+        "tldr": "SynOphsis is a unified generative model that uses a joint token space and stochastic-interpolant transformers to simultaneously synthesize ophthalmic 2D images and 3D OCT volumes across multiple modalities.",
+        "tldr_zh": "SynOphsis 提出了一种统一的眼科生成模型，通过联合标记空间和随机插值 Transformer，实现了跨多种模态的 2D 图像与 3D OCT 体数据的同步生成。",
+        "relevance_score": 9,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "Learning to Intervene: Execution-Grounded Policies for Counterfactual Traffic Video Editing",
+        "summary": "Counterfactual traffic video editing requires more than changing appearances: adding a crossing pedestrian in front of the ego should make it yield and following vehicles brake, while unaffected traffic keeps its recorded motion. Existing editors replay unedited traffic or rely on prompted language agents and motion models trained on logs with limited coverage of such interactions. We introduce \\textbf{\\method}, which separates deciding how traffic should respond from rendering that response. A vision-language policy queries scene evidence, proposes structured interventions, and repairs them using execution feedback. An explicit trajectory solver propagates induced constraints to affected participants while preserving other recorded trajectories. We train the policy by imitating verified teacher decisions and then applying multi-turn reinforcement learning with rewards measured on executed trajectories, without video synthesis in the training loop. Accepted plans condition a geometry-grounded video diffusion model with instance-indexed multiview appearance references. In our trajectory editing evaluation, the learned policy achieves $\\textbf{1.16$\\times$}$ the instruction-alignment score and $\\textbf{1.27$\\times$}$ the human-evaluated success rate of its pretrained base, while using $\\textbf{0.83$\\times$}$ as many interaction rounds on average. Our system achieves $\\textbf{2.77$\\times$}$ the end-to-end editing success rate of the strongest evaluated open-source video editing model. These results demonstrate the value of execution-grounded intervention learning for coherent traffic-video editing.",
+        "url": "http://arxiv.org/abs/2612.10094v1",
+        "published_date": "2026-12-06T23:15:28+00:00",
+        "updated_date": "2026-12-06T23:15:28+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yu Jiang",
+            "Xiangyu Li",
+            "Yunpeng Bai",
+            "Zhaomiao Guo",
+            "Qixing Huang"
+        ],
+        "tldr": "The paper introduces a two-stage framework for counterfactual traffic video editing that decouples high-level interaction planning from video generation, utilizing execution-grounded policies to ensure physically consistent traffic behaviors.",
+        "tldr_zh": "本文提出了一种用于反事实交通视频编辑的两阶段框架，通过将高层交通交互决策与视频渲染解耦，并引入执行基础策略，实现了物理一致的交通动态修改。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation",
+        "summary": "Controllable video generation methods typically specify motion through references aligned to the output video, coupling articulation to the placement, scale and viewpoint of the reference. This complicates reusing a performance for different characters or composing independently sourced motions in one scene. To address this, we present MoTIF, a multi-subject video generation framework that decouples identity, trajectory and motion, allowing each to be specified independently for every subject. Since paired data for such controls does not exist, we develop an automatic data pipeline that extracts factorized controls from in-the-wild videos, together with modeling representations that keep each control disentangled and bound to its subject. Trained on these controls, MoTIF composes motion videos and pose keyframes along a timeline, and generates coherent motion through intervals without motion control. Compared with state-of-the-art omni video models, MoTIF performs consistently across identity, trajectory and motion control in reconstruction, composition and multi-subject generation. In multi-subject temporal composition, it reduces pose error by 17\\% and achieves $2.5\\times$ the identity accuracy of the best baseline. Additionally, MoTIF transfers motion in spatially unaligned settings and maintains its performance as the number of subjects increases. Overall, MoTIF enables a compositional workflow for reusing motion references across characters and over time, without requiring spatial alignment with the generated video.",
+        "url": "http://arxiv.org/abs/2612.10066v1",
+        "published_date": "2026-12-06T22:31:19+00:00",
+        "updated_date": "2026-12-06T22:31:19+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Agneet Chatterjee",
+            "Chitta Baral",
+            "Yezhou Yang",
+            "Radomír Měch",
+            "Kevin Blackburn-Matzen",
+            "Matheus Gadelha",
+            "Oindrila Saha"
+        ],
+        "tldr": "MoTIF is a video generation framework that disentangles identity, trajectory, and motion, enabling independent control and compositional reuse of motion references across different characters without requiring spatial alignment.",
+        "tldr_zh": "MoTIF 是一个视频生成框架，通过解耦身份、轨迹和动作，实现了不同角色间动作的独立控制与组合重用，且无需空间对齐。",
+        "relevance_score": 10,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SlideIt: Translating Generative Visual Intent into Parametric Structure-Preserving Photo Editing",
+        "summary": "Instruction-based generative editors can give a photo almost any look from a text prompt or a reference image, but because they regenerate every pixel, they often distort textures and alter objects. Parametric tools such as Lightroom preserve the content by design, yet translating a desired look into their low-level controls takes expertise and time. Observing that generative editors already know how a look should appear, we introduce SlideIt, a method that translates their edits into 40 standard, resolution-independent photo-editing controls. SlideIt is trained only on the outputs of a generative editor through differentiable editing operations, without any ground-truth parameters. At inference, it turns a text prompt or a reference image into editable parameters, whose overall strength is set with a single slider while every individual control remains accessible. On a benchmark of 145 looks and over 60k image pairs, SlideIt outperforms existing color style transfer methods and approaches the style adherence of generative editors while preserving image structure much better. Code and data will be available upon acceptance.",
+        "url": "http://arxiv.org/abs/2612.09990v1",
+        "published_date": "2026-12-06T20:10:59+00:00",
+        "updated_date": "2026-12-06T20:10:59+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Abril Pinyol",
+            "David Serrano-Lozano",
+            "Javier Vazquez-Corral",
+            "Ramon Baldrich"
+        ],
+        "tldr": "SlideIt is a novel method that bridges generative AI and parametric photo editing by distilling generative visual intents into resolution-independent, interpretable Lightroom-style controls.",
+        "tldr_zh": "SlideIt 提出了一种将生成式视觉效果转化为可参数化、分辨率无关的照片编辑控制项的方法，实现了生成式 AI 的创意表达与专业工具的结构保持能力之间的结合。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment",
+        "summary": "We propose Ascend-H3, a full-stack acceleration framework for MiniMax-H3 on NPU, involving sparse kernel designs, generation pipelines, parallelism strategies, etc. First, Video Sparse Attention (VSA) accelerates attention on GPU through dynamic block selection, but its GPU-oriented tiling yields scattered KV accesses and fragmented tiles on Ascend NPUs, limiting Cube utilization. To address these drawbacks, we redesign the VSA kernel to process selected KV blocks in groups and pack fragmented blocks into dense tiles suited to the NPU's Cube units. Second, we identify a trade-off in conventional coarse-to-fine generation: mild refinement can preserve the draft's layout while failing to recover fine structures that native high-resolution generation can produce, whereas stronger refinement can disrupt the original composition. We argue that a self-contained coarse layout is necessary for the refinement stage to recover high-resolution detail with only fine-grained corrections. To bring the best of both worlds, we therefore propose (1) cross-resolution distribution-matching distillation to improve coarse layouts under the guidance of a native high-resolution teacher, and (2) a Bezier-inspired refinement mechanism that restores fine details while preserving the draft's composition. Moreover, we improve inference efficiency through device-count-aware communication scheduling, layer pruning, quantization, and AdaLN precomputation. Experiments on a single Ascend 910B NPU show that Ascend-H3 achieves 24.7x and 66.3x speedups over MiniMax-H3 for 124- and 345-frame videos, respectively. Ascend-H3 also runs on a Huawei smartphone NPU and outperforms recent state-of-the-art baselines in generation quality.",
+        "url": "http://arxiv.org/abs/2612.09934v1",
+        "published_date": "2026-12-06T18:25:19+00:00",
+        "updated_date": "2026-12-06T18:25:19+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yunfeng Wu",
+            "Liwei Xu",
+            "Zihao He",
+            "Songhua Liu"
+        ],
+        "tldr": "Ascend-H3 is a full-stack optimization framework for MiniMax-H3 on Huawei NPU hardware, utilizing redesigned sparse attention kernels, distribution-matching distillation, and Bezier-inspired refinement to achieve significant speedups in video generation.",
+        "tldr_zh": "Ascend-H3 是针对华为 NPU 硬件优化的 MiniMax-H3 全栈加速框架，通过重构稀疏注意力算子、分布匹配蒸馏及贝塞尔曲线优化精修机制，实现了视频生成的高效部署与性能飞跃。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 9
+    },
+    {
+        "title": "SpyCraft: Learning Image Retouching Agents through Asymmetric-Information Self-Play",
+        "summary": "Image retouching agents edit photographs through executable operations in professional software, yet improving their policies remains challenging without expert demonstrations or reference edits. Self-play offers a promising way for agents to improve through competition without such supervision, yet simply letting independently generated rollouts compete may leave their shared failure modes unresolved. We introduce SpyCraft, an asymmetric-information self-play framework built around multi-round editing trajectories. Multiple crafters independently edit the same image over multiple rounds, while a spy observes one crafter's actions and intermediate renders to generate a competing edit from the original image in a single round. A visual arbiter evaluates their final edits and provides relative feedback through role-dependent rewards: the spy aims to outperform the crafter it observes, while crafters compete against their peers and the spy. Both roles are jointly optimized within a shared policy, enabling co-evolution through competition. Experiments on two benchmarks demonstrate more faithful execution of fine-grained instructions and fewer insufficient edits compared with the baseline. Further analyses highlight the importance of trajectory-informed competition and show that these gains are achieved without substantially increasing editing rounds.",
+        "url": "http://arxiv.org/abs/2612.11545v1",
+        "published_date": "2026-12-07T17:32:42+00:00",
+        "updated_date": "2026-12-07T17:32:42+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yujiang Pu",
+            "Zhixin Shu",
+            "Jing Shi",
+            "Gang Wu",
+            "Qiucheng Wu",
+            "Yu Kong",
+            "Handong Zhao"
+        ],
+        "tldr": "SpyCraft introduces an asymmetric-information self-play framework for image retouching agents, where crafters and spies compete to improve editing policies without the need for expert demonstrations.",
+        "tldr_zh": "SpyCraft 提出了一种基于非对称信息自博弈的图像修图智能体训练框架，通过“工匠”与“间谍”之间的多轮竞争，在无需专家标注的情况下提升了智能体的修图策略。",
+        "relevance_score": 8,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8.5
+    },
+    {
+        "title": "Inspiration Sliders: Exploring Inspiration with Training-Free Image Editing",
+        "summary": "Inspiration is a catalyst for creativity, as novel ideas often originate from existing sources. However, translating influences into concrete visual creations is a challenging process. While image editing models hold great promise for bridging this gap, they ask users to express their desired changes through carefully crafted textual prompts, requiring users to articulate an outcome they may not yet envision. Visual references offer a more intuitive means of conveying creative intent. Yet, existing reference-based image editing approaches typically produce a single interpretation of a source-reference pair, leaving unexplored the broader Inspiration Space - the many ways one image can inspire the transformation of another. Inspirational editing can range from modifying subtle visual features while preserving the original structure to making substantial transformations that completely alter a subject's form. To give users access to this space, we propose Inspiration Sliders, a training-free method that uses a pretrained image-editing model to provide complementary controls over the spatial scales and the degree to which a reference image influences the edit. By allowing users to explore how a reference can inspire an edit result, Inspiration Sliders opens new possibilities for visual ideation and creative discovery. Code and additional examples can be found in https://hilamanor.github.io/InspirationSliders/ .",
+        "url": "http://arxiv.org/abs/2612.11002v1",
+        "published_date": "2026-12-07T12:59:04+00:00",
+        "updated_date": "2026-12-07T12:59:04+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.GR",
+            "cs.LG"
+        ],
+        "authors": [
+            "Hila Manor",
+            "Matan Kleiner",
+            "Tomer Michaeli"
+        ],
+        "tldr": "Inspiration Sliders is a training-free image editing framework that allows users to control the influence of reference images across different spatial scales and intensities, enabling broader creative exploration of the 'Inspiration Space'.",
+        "tldr_zh": "Inspiration Sliders 是一种无需训练的图像编辑方法，允许用户通过多尺度空间控制和参考图的影响程度来探索“灵感空间”，从而实现更灵活的视觉创意表达。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8.5
+    },
+    {
+        "title": "AniHarness: Closed-Loop Refinement for Sparse-Sketch Animation Generation",
+        "summary": "Open-loop sketch animation pipelines synthesize vivid animations from sketch and text prompts. However, conflicting text-sketch guidance and imbalanced sketch conditioning can impair motion coherence and introduce visual noise, while output defects persist without corrective feedback. Therefore, we propose AniHarness, an agentic, closed-loop inference framework for sparse-sketch animation generation with a vision-language model as director. To reconcile conflicting guidance, the director revises prompts using temporally indexed sketches and the colored first frame. To mitigate visual noise, video review and inspection near sketch keyframes guide parameter adjustments and optional non-local means filtering. To provide corrective feedback, the director diagnoses defects and compares each candidate video with the current best video, weighing defect reduction against motion coherence and visual detail. This feedback guides selection, corrections, and stopping under a fixed review budget. Across development clips, an outer loop uses feedback from completed runs to refine condition-action rules without modifying model weights. Experiments show improved perceptual fidelity on OpenAnimate, while PKBench comparisons illustrate coherent transitions from the colored first frame to hand-drawn endpoint poses with reduced visual noise.",
+        "url": "http://arxiv.org/abs/2612.10712v1",
+        "published_date": "2026-12-07T09:48:49+00:00",
+        "updated_date": "2026-12-07T09:48:49+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yuxiao Huang",
+            "Yewei Wu",
+            "Jirui Dai",
+            "Yongyong Chen",
+            "Haijin Zeng",
+            "Xiangyu Xu",
+            "Ming Li"
+        ],
+        "tldr": "AniHarness is a closed-loop, agentic framework that uses a Vision-Language Model (VLM) as a director to iteratively refine sparse-sketch animation generation by reconciling guidance conflicts, correcting visual defects, and optimizing prompt/parameter selection without weight tuning.",
+        "tldr_zh": "AniHarness 是一个闭环智能体框架，利用视觉语言模型 (VLM) 作为“导演”，通过闭环反馈机制来协调提示词与草图冲突、修复视觉瑕疵，并在不改变模型参数的前提下优化视频生成质量。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8.5
+    },
+    {
+        "title": "ReInsGen: Visual Prior-Guided Layout-to-Image Generation for Remote Sensing",
+        "summary": "Layout-to-image generation can create annotated remote sensing imagery, yet existing methods often suffer from low-fidelity objects, structural distortions, and weak semantic consistency. More importantly, their generation capability is usually limited by category-level supervision available during training. We observe that remote sensing objects from the same category often share similar visual patterns across scenes. Based on this visual prior, we propose ReInsGen, a Reference Instance-guided layout-to-image Generation framework for remote sensing imagery. ReInsGen takes a global description, object layouts, categories, and reference instances as conditions. Its Condition Encoder extracts complementary representations of category-layout information and reference appearance, while a Three-Branch Fusion Attention module injects text, category-layout, and instance conditions into the diffusion denoising process. To improve reference-target alignment, we introduce BBox-Aware Instance Token Routing to guide instance attention toward corresponding layout regions. We further propose Instance-Layer Adaptive Injection to adaptively control category-layout and instance guidance across denoising layers. A Prior-Guided Description Generation workflow based on Qwen-VL is also introduced to obtain informative scene descriptions. Across four remote sensing benchmarks, ReInsGen improves object fidelity and can generate objects from classes withheld from category-layout supervision when reference crops are available. Project page: https://reinsgen.github.io/",
+        "url": "http://arxiv.org/abs/2612.10337v1",
+        "published_date": "2026-12-07T04:52:16+00:00",
+        "updated_date": "2026-12-07T04:52:16+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yi Zuo",
+            "Lingling Li",
+            "Xiaowen Zhang",
+            "Mengjia Wang",
+            "Fang Liu"
+        ],
+        "tldr": "ReInsGen is a reference-guided diffusion framework for remote sensing image generation that improves object fidelity and enables category-agnostic synthesis using instance-level visual priors.",
+        "tldr_zh": "ReInsGen 是一个用于遥感图像生成的参考引导扩散框架，通过利用实例级视觉先验，提升了生成图像的对象保真度并实现了跨类别的泛化生成能力。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8.5
+    },
+    {
+        "title": "PartBloom: Structure First, Detail Blooms",
+        "summary": "Generating high-quality 3D assets with explicit part structure from a single image remains challenging. Existing part-aware generation and decomposition methods often require subsequent completion to recover hidden part geometry or exhibit limited generalization across diverse object structures. Recent advances in agentic 3D modeling enable flexible semantic decomposition and structural planning, but generating detailed geometry and high-fidelity appearance through programmatic operations remains challenging. We introduce PartBloom, a framework that combines the structural reasoning of an LLM agent with pretrained 3D generative priors. The agent plans semantic parts and constructs coarse geometry through programmable voxel operations, iteratively reviewing and repairing the results using visual feedback. A generative refinement stage then enriches geometry and appearance while preserving part identities and structure, followed by fused decoding into separate, closed part meshes. Extensive experiments demonstrate that PartBloom achieves strong part-level structural accuracy while preserving the visual fidelity of the underlying 3D generative model.",
+        "url": "http://arxiv.org/abs/2612.11570v1",
+        "published_date": "2026-12-07T17:51:03+00:00",
+        "updated_date": "2026-12-07T17:51:03+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yuanbo Lyu",
+            "Zhiheng Li",
+            "Saining Zhang",
+            "Junhao Chen",
+            "Hao Zhao"
+        ],
+        "tldr": "PartBloom is a novel framework that leverages LLM agents for structural planning and voxel-based coarse geometry construction, followed by a generative refinement stage to produce high-fidelity, part-aware 3D assets from single images.",
+        "tldr_zh": "PartBloom提出了一种结合大语言模型智能体结构规划与预训练3D生成先验的框架，通过结构化的体素操作与迭代优化，实现了从单张图像生成高质量且具备部件结构的3D资产。",
+        "relevance_score": 7,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "SignFML: Gloss-Free Sign Language Production via Multi-Scale Latent Flow Matching",
+        "summary": "Sign Language Production (SLP) aims to generate realistic signing motion from spoken text. However, it remains notoriously challenging due to the high dimensionality of pose sequences and the inherently one-to-many nature of sign language. While recent diffusion-based methods improve visual fidelity, they incur prohibitive computational costs and often suffer from temporal inconsistencies when operating directly in high-dimensional pose spaces. To address these limitations, we propose SignFML, a novel gloss-free framework that models sign motion within a compact latent space via conditional flow matching. By decoupling representation learning from generation, SignFML ensures stable training even under the low-resource regimes typical of SLP. Our architecture introduces a multi-scale flow mechanism with coarse-to-fine velocity decomposition to jointly capture global trajectory structures and fine-grained articulatory dynamics. Furthermore, an SLT Perceptual Loss explicitly enforces sentence-level linguistic fidelity through back-translation supervision. Extensive experiments on the PHOENIX-2014T benchmark demonstrate that SignFML establishes highly competitive performance among gloss-free methods, achieving a BLEU-4 of 12.58 and a WER of 81.51. Notably, our approach rivals strong gloss-conditioned baselines while requiring up to an order of magnitude fewer function evaluations (NFEs) than diffusion-based approaches. Code and pretrained checkpoints are available at https://github.com/ThanhKieuVT/SignFML-BMVC2026.",
+        "url": "http://arxiv.org/abs/2612.11238v1",
+        "published_date": "2026-12-07T14:57:43+00:00",
+        "updated_date": "2026-12-07T14:57:43+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Kieu T. T. Vo",
+            "Tho T. Quan"
+        ],
+        "tldr": "SignFML is a gloss-free sign language production framework that leverages multi-scale latent flow matching to generate high-fidelity motion sequences with significantly lower computational costs than diffusion models.",
+        "tldr_zh": "SignFML 是一种无需注音（Gloss-free）的手语生成框架，利用多尺度潜在流匹配技术，在显著降低计算成本的同时生成高质量的手语动作序列。",
+        "relevance_score": 8,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 7,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "Generative Modeling via Nonparametric Kernel Score Matching",
+        "summary": "One-step generative models map noise to data with a single network evaluation, avoiding the iterative sampling of multi-step models such as diffusion models. In this paper, we present a novel one-step generative model based on the nonparametric kernel score matching estimator (NKSME). The generator is trained from scratch by directly minimizing the Kullback--Leibler (KL) divergence between the generated and target distributions, where the gradient of this objective with respect to each generated sample is the difference between their scores. To estimate the gradient, we exploit NKSME, a closed-form score estimator obtained by regularized score matching in a reproducing kernel Hilbert space. Each training step thus reduces to two score estimates on a mini-batch, without auxiliary networks. Our NKSME-based model descends the unsmoothed KL divergence, unlike the recent drifting model and its variants, which rely on kernel-smoothed score estimates. Moreover, NKSME approximates the scores in a flexible small space, spanned by kernels centered at a few random samples, which reduces the computational cost to nearly linear in the number of samples. Our NKSME-based generative model performs comparably to drifting models on CIFAR-10 image generation, and is more flexible and scalable.",
+        "url": "http://arxiv.org/abs/2612.11087v1",
+        "published_date": "2026-12-07T13:46:34+00:00",
+        "updated_date": "2026-12-07T13:46:34+00:00",
+        "categories": [
+            "cs.LG",
+            "cs.CV",
+            "stat.ML"
+        ],
+        "authors": [
+            "Deheng Yuan",
+            "Zhongjian Wang",
+            "Zhongyi Huang"
+        ],
+        "tldr": "The paper introduces a one-step generative model using Nonparametric Kernel Score Matching (NKSME), which avoids iterative sampling by directly minimizing the KL divergence via efficient, closed-form score estimation.",
+        "tldr_zh": "本文提出了一种基于非参数核得分匹配（NKSME）的一阶段生成模型，通过高效的闭式得分估计直接最小化 KL 散度，从而避免了扩散模型所需的迭代采样过程。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 7,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "MIRROR: Motion-Internalized Reasoning with Reciprocal On-Policy Reinforcement for Unified Motion Generation and Understanding",
+        "summary": "Unified motion generation and understanding models jointly address text-to-motion generation and motion-to-text understanding. However, existing methods rely on explicit textual Chain-of-Thought (CoT) reasoning and task-specific reinforcement learning. Explicit CoT overlooks fine-grained kinematics and adds autoregressive overhead, while independent rewards limit cross-task feedback. We propose MIRROR, combining Motion-Internalized Reasoning (MIR) and Reciprocal On-Policy Reinforcement (ROR). MIR learns semantic and kinematic latent reasoning states that implicitly encode textual reasoning and phase-wise motion signatures, enabling reasoning entirely during prompt prefill. ROR couples both tasks through reciprocal on-policy cycles, allowing generation and understanding to improve each other during training. Extensive experiments show that MIRROR achieves state-of-the-art performance among unified models in both motion generation and understanding.",
+        "url": "http://arxiv.org/abs/2612.11000v1",
+        "published_date": "2026-12-07T12:57:46+00:00",
+        "updated_date": "2026-12-07T12:57:46+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Wenhao Shen",
+            "Hao Wang",
+            "Nanjie Yao",
+            "Shanshan Zhao",
+            "Qing-Guo Chen",
+            "Weihua Luo",
+            "Guosheng Lin"
+        ],
+        "tldr": "MIRROR introduces a unified framework for motion generation and understanding by replacing explicit textual Chain-of-Thought with latent motion-internalized reasoning and leveraging reciprocal on-policy reinforcement for cross-task synergy.",
+        "tldr_zh": "MIRROR 提出了一种用于运动生成与理解的统一框架，通过潜空间运动内化推理取代了显式的文本思维链，并利用互惠的在线策略强化学习实现了两项任务的协同优化。",
+        "relevance_score": 7,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "3DE-Agent: Toward Universal Instruction-Driven Agentic 3D Editing",
+        "summary": "Most existing 3D editing methods rely on either dedicated task-specific workflows or learned editing mappings that suffer from scarce paired 3D assets, thereby limiting their ability to support diverse and complex editing instructions. Agents offer a promising route toward a unified 3D editing interface through autonomous planning and dynamic tool composition. However, the lack of functional tools tailored to 3D editing limits their ability to produce high-quality editing results. To address these challenges, we present 3DE-Agent, which uses its own editing experience to identify functional gaps and improve reusable tools for subsequent tasks. First, we propose Feedback-Driven Tool Evolution, which leverages the agent's reasoning capabilities to analyze execution issues and revise tool implementations through self-improvement, accumulating experience into reusable 3D editing functions. Second, to mitigate artifacts introduced by tool calls, we propose Data-Driven Refiner Learning to train a multi-view refinement model, named Refiner. The training data are constructed by 3DE-Agent itself from existing 3D scenes and used to supervise learning via hybrid-policy self-distillation. Experiments demonstrate that 3DE-Agent supports both simple and complex editing instructions through a unified interface, while producing significantly better editing results than previous methods, even when they are dedicated to specific editing tasks.",
+        "url": "http://arxiv.org/abs/2612.10959v1",
+        "published_date": "2026-12-07T12:30:12+00:00",
+        "updated_date": "2026-12-07T12:30:12+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Liyi Chen",
+            "Guowen Zhang",
+            "Pengfei Wang",
+            "Zhiyuan Ma",
+            "Yuhui Wu",
+            "Lei Zhang"
+        ],
+        "tldr": "3DE-Agent introduces an autonomous framework for universal 3D editing that utilizes feedback-driven tool evolution and self-supervised refinement to bridge the gap between complex instructions and high-quality 3D output.",
+        "tldr_zh": "3DE-Agent 提出了一种通用的指令驱动 3D 编辑框架，通过反馈驱动的工具进化和自监督细化模型，实现了复杂指令下的高质量 3D 编辑。",
+        "relevance_score": 7,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "Looped Conditioning for Generative Image Restoration",
+        "summary": "Strong multimodal generative models provide rich visual knowledge, but task adaptation requires turning that knowledge into effective task control. All-in-one image restoration makes this challenge concrete: diverse degradations must be removed while the underlying scene is preserved. We approach adaptation as learning a task interface to a frozen generator. Looped Conditioning repeatedly integrates vision-language evidence into a compact state through a shared block, then maps the refined state to residual features at native text-conditioning positions. This separates the computation used to construct a condition from the generator's sampling schedule. The resulting 11.60M-parameter interface is trained with dual-exit anchored flow supervision while the pretrained encoder, diffusion transformer, and autoencoder remain frozen. It retains the native sequence layout and image-token path and requires one eight-step sampling trajectory per image or tile. Evaluation on 3000 image pairs from three public benchmarks demonstrates effective restoration across diverse degradations, with strong reference-based perceptual results on FoundIR and GGT-100K. These results support recurrent condition processing as a practical task interface for frozen multimodal generators.",
+        "url": "http://arxiv.org/abs/2612.10918v1",
+        "published_date": "2026-12-07T12:10:48+00:00",
+        "updated_date": "2026-12-07T12:10:48+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Tongtong Cheng",
+            "Xiaoxu Chen",
+            "Kai Li",
+            "Chunwei Tian"
+        ],
+        "tldr": "The paper introduces 'Looped Conditioning,' a parameter-efficient interface that enables frozen multimodal generative models to perform high-quality all-in-one image restoration by iteratively refining task-specific conditions.",
+        "tldr_zh": "本文提出了“循环条件化”（Looped Conditioning）方法，通过一种轻量级的接口让冻结的多模态生成模型能够通过迭代优化任务条件，实现高质量的通用图像恢复。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 8,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "GeoPaRa: Closed-Form Optimal Merging of Projection Adapters on the Grassmannian",
+        "summary": "Parameter-efficient personalization of text-to-image diffusion models increasingly relies on adapters that restrict rather than augment the pretrained weights: PaRa, for instance, subtracts a learned r-dimensional subspace, W' = (I - QQ^T) W0. Such a projection adapter is, by construction, a point on the Grassmann manifold Gr(r,d): the loss depends on the learnable factor only through the column space it spans, so r^2 of its dr ambient parameters are a pure GL(r) redundancy. Standard multi-concept merging of such adapters concatenates bases and truncates them by an unprincipled rank cap. Our central contribution is that merging projection adapters is a weighted subspace-mean problem with a closed-form optimum -- the top-r' eigenprojection of the weighted sum of concept projectors (a flag mean, via Ky Fan) -- which coincides with PaRa's concatenate-and-QR at the no-truncation boundary and, under a budget, replaces its heuristic rank cap with an energy-optimal truncation and an explicit per-concept weight. The merge attains the global Ky-Fan optimum in 100% of compressive configurations and beats even the oracle-best concatenate-and-cap ordering in subspace terms. On images the effect is a redistribution, not a free lunch: at k=4 it raises the worst concept's identity by +0.15 while lowering the best by -0.16, leaving the mean unchanged; against tuned balanced in-family baselines the worst-concept gain is +0.043 (95% CI [+0.029,+0.056], 11/12 combinations). It reproduces on SDXL 1.0 and is comparable to additive-family merges (ZipLoRA, Orthogonal Adaptation) on the pairs tested, without per-pair tuning. The limits, honestly: the advantage holds on a bare majority of combinations, reverses at k=6 at rank 16, and is capped by the base model's generative floor. We do not claim that optimality causes balance; the measured balance is an empirical observation under the tested conditions.",
+        "url": "http://arxiv.org/abs/2612.10761v1",
+        "published_date": "2026-12-07T10:14:51+00:00",
+        "updated_date": "2026-12-07T10:14:51+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG"
+        ],
+        "authors": [
+            "Shangyu Chen",
+            "Haoran Guo",
+            "Zimo Qiu",
+            "Ning He",
+            "Yunheng Li",
+            "Abd-Krim Seghouane"
+        ],
+        "tldr": "GeoPaRa provides a closed-form, energy-optimal method for merging projection-based adapters (PaRa) by framing the problem as finding a weighted subspace mean on the Grassmannian.",
+        "tldr_zh": "GeoPaRa提出了一种基于格拉斯曼流形上的加权子空间均值计算方法，为投影适配器（PaRa）的合并提供了解析的最优解，从而替代了启发式的截断策略。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 7,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "CADeau: Multimodal Generation of CAD Models from Text and Images",
+        "summary": "Computer-aided design (CAD) models provide editable geometry for inspection, modification, manufacturing and simulation, yet generating them from design intent remains time-consuming. We present CADeau, a multimodal method that generates executable CadQuery programs from natural-language descriptions and multiview RGB images. We extend existing text-and-code resources into a rendered dataset of 136,132 mechanical components with RGB views, depth maps, object masks and rendering metadata. The model requires only text and RGB images at inference, while depth prediction provides auxiliary geometric supervision during training. Across realistic renderings, CAD-style screenshots and photographs of 45 physical objects, CADeau achieves the strongest overall geometric fidelity. On realistic renderings, it reduces median Chamfer distance by $8.8\\times$, increases median F-score@0.05 from 0.2026 to 0.8164, and raises median DINO similarity from 0.7763 to 0.9227 relative to the best external result for each metric. In human evaluation against five competing methods, CADeau was selected as the best reconstruction in 53.6% of cases.",
+        "url": "http://arxiv.org/abs/2612.10754v1",
+        "published_date": "2026-12-07T10:09:27+00:00",
+        "updated_date": "2026-12-07T10:09:27+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.GR"
+        ],
+        "authors": [
+            "Husam Jubran",
+            "Jürg Alexander Schiffmann"
+        ],
+        "tldr": "CADeau is a multimodal generative model that transforms natural language and RGB images into executable CadQuery programs, facilitating the automated creation of editable 3D mechanical CAD models.",
+        "tldr_zh": "CADeau 是一个多模态生成模型，能够将自然语言和 RGB 图像转化为可执行的 CadQuery 程序，从而实现 3D 机械 CAD 模型的高效自动生成。",
+        "relevance_score": 7,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 9,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "Don't Put New Wine in Old Bottles: Goal-Conditioned Redesign for Creative Ads via Design Knowledge Transfer",
+        "summary": "Existing reference-based creative transfer tends to remain close to the scene and composition of the reference. Even when an advertising goal is supplied, the reference image remains the stronger condition and the goal does not decide what is redesigned. To bridge this gap, we propose goal-conditioned redesign by Concept-Knowledge Design Encoding, recording the creative role to keep and the elements to redesign; this design knowledge, rather than the reference image, is transferred to the new product. Goal-Conditioned Design Transfer redesigns the scene, objects and slogan from the design knowledge, the product and the goal. Furthermore, to test that the knowledge records the role rather than one picture, multi-level verification reconstructs the reference, checks each output and compares outputs across products. On 232 reference-product pairs, our method achieves better idea consistency and goal communication compared with existing methods. Besides, we set up a new evaluation protocol for delayed recall of the advertising goal, showing that our method outperforms state-of-the-art methods and commercial models both immediately and one day later.",
+        "url": "http://arxiv.org/abs/2612.10704v1",
+        "published_date": "2026-12-07T09:41:37+00:00",
+        "updated_date": "2026-12-07T09:41:37+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Minyan Luo",
+            "Fan Tang",
+            "Meng Zhao",
+            "Xincan Wang",
+            "Tong-Yee Lee",
+            "Weiming Dong"
+        ],
+        "tldr": "The paper introduces a goal-conditioned redesign framework that transfers 'design knowledge'—decoupled from specific reference images—to generate creative advertisements that better align with marketing goals.",
+        "tldr_zh": "本文提出了一种基于目标条件的创意广告重设计框架，通过提取并迁移“设计知识”而非单纯的参考图像，实现了更符合营销目标的广告内容生成。",
+        "relevance_score": 8,
+        "novelty_claim_score": 7,
+        "clarity_score": 8,
+        "potential_impact_score": 7,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "ProgStyle: Image Style Transfer via Progressive Filtering Attention",
+        "summary": "Attention mechanisms have achieved remarkable results in image style transfer due to their ability to model long-range dependencies. However, this feature-intensive modeling paradigm suffers from two limitations. (1) It computes attention between content tokens and all style tokens, including irrelevant ones, leading to suboptimal stylization results. (2) Global attention introduces significant computational overhead due to its quadratic complexity. Therefore, accurately selecting style tokens relevant to the current content query while avoiding redundant similarity computations remains a key challenge. However, directly identifying the most relevant style tokens in a single step is difficult due to the complex content-style correspondence. To address this issue, we propose a Progressive Filtering Transformer (PFT), instantiated as ProgStyle, which progressively filters out irrelevant style tokens across stylization rounds via Progressive Filtering Attention (PFA). PFA links attention maps across adjacent rounds to improve the consistency of content-style matching, enabling the model to focus on more informative style tokens while suppressing irrelevant ones. As a result, ProgStyle reduces computational cost while improving stylization quality. Extensive qualitative and quantitative experiments demonstrate that ProgStyle outperforms state-of-the-art methods in both effectiveness and efficiency.",
+        "url": "http://arxiv.org/abs/2612.10546v1",
+        "published_date": "2026-12-07T07:51:45+00:00",
+        "updated_date": "2026-12-07T07:51:45+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Hongda Liu",
+            "Xianke Qiang",
+            "Yang Yong",
+            "Yiyuan Xie",
+            "Yan Liu",
+            "Jun Huang",
+            "Ruihao Gong"
+        ],
+        "tldr": "ProgStyle introduces a Progressive Filtering Transformer (PFT) that uses iterative filtering attention to identify relevant style tokens, simultaneously enhancing style transfer quality and reducing computational complexity.",
+        "tldr_zh": "ProgStyle 提出了一种渐进式过滤 Transformer（PFT），通过多轮迭代过滤无关风格特征，在提升风格迁移质量的同时有效降低了计算开销。",
+        "relevance_score": 9,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 7,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "PGSeg: Color-Prompted Generative Segmentation with Palette-Guided Refinement",
+        "summary": "Image generation models are capable of producing segmentation masks directly from color prompts. This paradigm allows a single frozen model to support arbitrary class vocabularies and encode multiple classes in one generation, as categories are specified by prompts rather than network weights. Nonetheless, it is difficult to balance segmentation accuracy and computational cost: multi-step sampling incurs heavy overhead with limited accuracy gains, while reducing sampling steps leads to large regions with weak color responses. We present Palette-Guided Generative Segmentation (PGSeg), trained with mixed long-tailed timestep sampling and a finite RGB palette. The palette not only packs multiple classes into a single generation request but also makes predictions verifiable by matching decoded masks against target colors. In our palette-guided few-step inference, corrective signals obtained from verification are fed back to the latent state before the second prediction to recover region coverage. PGSeg achieves state-of-the-art accuracy among diffusion-based methods on COCO-Object (66.36 mIoU), COCO-Stuff (54.41 mIoU), and ADE20K (64.41 mIoU). Across five open-vocabulary benchmarks, it reaches an average mIoU of 42.63, surpassing DiGSeg by 2.79 points on average and up to 6.23 points on PC-459, while running $1.26\\times$, $8.16\\times$, and $11.82\\times$ faster than DiGSeg, SenseNova-Vision, and full sampling, respectively. Code is available at https://github.com/chenxi127/PGSeg.",
+        "url": "http://arxiv.org/abs/2612.10535v1",
+        "published_date": "2026-12-07T07:48:02+00:00",
+        "updated_date": "2026-12-07T07:48:02+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Xiangtian Guo",
+            "Zhenyuan Chen",
+            "Xiang Li",
+            "Ming-Ming Cheng"
+        ],
+        "tldr": "PGSeg introduces a palette-guided generative segmentation framework that uses color prompts and a feedback-driven few-step inference mechanism to achieve SOTA accuracy and significantly higher speed than existing diffusion-based segmentation models.",
+        "tldr_zh": "PGSeg 提出了一种基于调色板引导的生成式分割框架，通过颜色提示和反馈驱动的少步推理机制，在实现卓越分割精度的同时大幅提升了推理速度。",
+        "relevance_score": 8,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "Single-Image Avatars as Neural Dynamical Systems",
+        "summary": "Creating believable 3D avatars from a single image requires not only faithful appearance but also clothing that moves naturally and responds to its surroundings. Even under identical body motion, clothing can evolve differently depending on its current state and external forces, making motion-conditioned prediction alone insufficient. We propose NeuAvatar, which reformulates avatar dynamics from motion regression as neural dynamical simulation. Specifically, we recast feed-forward avatars as neural dynamical systems with evolving states. This state representation enables cross-identity appearance generation and shared dynamics learning, supporting continuous rollout of personalized avatars without per-subject optimization. Crucially, this learned dynamical system accommodates new external forces by learning only their incremental effect on the state, without relearning base dynamics or appearance generation. Experiments demonstrate natural responses to body motion and to external forces such as wind introduced after base dynamics training, supporting neural dynamical simulation as a paradigm that unifies feed-forward avatar creation with extensibility to new external forces.\n  Project page: https://wei-haoran.github.io/NeuAvatar/",
+        "url": "http://arxiv.org/abs/2612.10476v1",
+        "published_date": "2026-12-07T07:07:55+00:00",
+        "updated_date": "2026-12-07T07:07:55+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.GR"
+        ],
+        "authors": [
+            "Haoran Wei",
+            "Wencheng Han",
+            "Wenlei Liu",
+            "Yazhe Tang",
+            "Jianbing Shen"
+        ],
+        "tldr": "NeuAvatar introduces a neural dynamical systems framework for 3D avatar generation from a single image, enabling continuous, motion-conditioned clothing simulation that generalizes to external forces without per-subject optimization.",
+        "tldr_zh": "NeuAvatar 提出了一种将单张图像转化为3D化身的新型神经动力学系统，能够实现连续的、受动作驱动的服装仿真，并支持在无需针对特定对象进行优化的前提下扩展至新的外力影响。",
+        "relevance_score": 8,
+        "novelty_claim_score": 9,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "Depicting Proteins in Cells: Sequence-Conditioned Generation of Subcellular Localization Images",
+        "summary": "Subcellular localization is fundamental to understanding protein function and identifying drug targets. Because localization is jointly determined by the protein sequence and the cellular context, predicting how an uncharacterized protein is distributed within a given cell requires modeling both. Yet most computational methods predict compartment labels from the sequence alone, ignoring the cell. Recent generative models instead synthesize the protein image within a given cell, but lack a unified evaluation and suffer from train--test homology leakage. To address these issues, we formulate the problem as sequence-conditioned image generation and introduce PICLoc, a Protein-In-Cell Localization benchmark. Built from 87,523 immunofluorescence fields of view of 13,603 proteins across 42 cell lines in the Human Protein Atlas, PICLoc provides a homology-aware split that separately evaluates generalization to unseen proteins, unseen cell lines, and both. It also defines a unified protocol that assesses localization accuracy, image realism, and pixel fidelity. Under this protocol, representative methods retrained on PICLoc generalize poorly in all three settings despite relying on complex training pipelines. Motivated by these findings, we further propose PICFlow, a flow-matching model that generates the protein image conditioned on the cell's reference stains, a regression prior, and a learned protein representation fused with cell features via slot-based compartment routing. PICFlow achieves superior performance over all retrained methods across the three settings. Ablation studies validate its design, and the slot routing offers an interpretable view of how each protein is distributed across compartments.",
+        "url": "http://arxiv.org/abs/2612.10350v1",
+        "published_date": "2026-12-07T05:04:13+00:00",
+        "updated_date": "2026-12-07T05:04:13+00:00",
+        "categories": [
+            "cs.AI",
+            "cs.CV"
+        ],
+        "authors": [
+            "Yuhang Zhang",
+            "Bo Li",
+            "Lawrence Minghao Sun",
+            "Keyan Ding",
+            "Peilin Chen",
+            "Yufan Wang",
+            "Can Lin",
+            "Shiqi Wang",
+            "Qi Song",
+            "Yang Zhang"
+        ],
+        "tldr": "The authors introduce PICLoc, a rigorous benchmark for sequence-conditioned protein image generation, and propose PICFlow, a flow-matching model that utilizes slot-based compartment routing to achieve superior, interpretable synthesis of subcellular protein localization.",
+        "tldr_zh": "本文提出了用于蛋白质亚细胞定位图像生成的基准测试 PICLoc，并设计了名为 PICFlow 的流匹配模型，通过基于槽位的区室路由机制实现了更优且可解释的蛋白质图像合成。",
+        "relevance_score": 8,
+        "novelty_claim_score": 7,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 8
+    },
+    {
+        "title": "PhysTune: Closed-Loop Physical Alignment of Autoregressive Motion Diffusion",
+        "summary": "Diffusion models generate expressive motion under diverse conditions and increasingly serve as planners for physics-based tracking controllers. When a plan exceeds the controller's capabilities or violates environmental constraints, tracking errors can accumulate over long sequences and disrupt the precise contacts required for human-object interaction. We introduce PhysTune, a reinforcement learning method that fine-tunes a pretrained autoregressive motion diffusion model using feedback from closed-loop execution in a physics simulator. We treat each motion chunk passed to the controller as a single action and the intermediate denoising states as latent variables. Using importance sampling over the latent denoising trajectory, we derive an unbiased estimator of the action likelihood ratio for chunk-level proximal policy optimization (PPO). Moving PPO clipping from individual denoising steps to the motion chunk ties the policy update to the action whose execution the simulator evaluates. We decompose the variance of the estimator into contributions from individual diffusion transitions and use this analysis to reduce variance by fixing the final denoising transition to that of the pretrained model. On long-term text-driven motion generation and human-object interaction tasks, PhysTune improves physical alignment between planned and executed motion and achieves higher execution success rate than existing methods. These gains hold across different motion planners and persist when PhysTune is combined with controller adaptation.",
+        "url": "http://arxiv.org/abs/2612.10992v1",
+        "published_date": "2026-12-07T12:50:46+00:00",
+        "updated_date": "2026-12-07T12:50:46+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.LG",
+            "cs.RO"
+        ],
+        "authors": [
+            "Dohun Lim",
+            "Sungchan Kim"
+        ],
+        "tldr": "PhysTune introduces a reinforcement learning framework that fine-tunes autoregressive motion diffusion models via closed-loop physical simulator feedback, significantly improving the alignment between planned motion and physical execution for human-object interactions.",
+        "tldr_zh": "PhysTune 提出了一种利用物理仿真反馈微调自回归运动扩散模型的强化学习框架，有效提升了运动规划与物理执行之间的一致性，特别是在人机交互任务中的表现。",
+        "relevance_score": 6,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "AffordArt: Generating Interaction-Ready Articulated 3D Assets for Robotic Manipulation",
+        "summary": "Interaction-ready articulated 3D assets require accurate geometry, kinematic structures, and localized affordances for robotic manipulation. Existing articulated asset generation methods primarily focus on geometry and kinematics, with only a few providing part-level affordances that offer limited guidance for identifying local contact regions. To address this limitation, we propose AffordArt, an affordance-aware framework that takes a single image, its 2D part masks, and the total number of parts as input to jointly generate geometry, part segmentation, joint parameters, and voxel-level prehensile and non-prehensile affordances. AffordArt combines pretrained 3D geometric priors with a part-aware articulation branch in a dual-branch architecture. A Part-Aware Module (PAM) aggregates voxel features and models inter-part relationships for kinematic prediction, while its output is fused with voxel features to predict fine-grained affordances. We also use part visual tokens to provide consistent part-level visual cues for variational autoencoder (VAE) encoding and latent generation. In addition, we augment PartNet-Mobility assets with fine-grained 3D affordance annotations aligned with geometry and part identities through a semi-automatic pipeline. Extensive experiments show that AffordArt outperforms existing methods in geometry and articulation generation, while its generated affordances facilitate robotic interaction data collection in simulation. Real-to-sim-to-real evaluations further demonstrate the feasibility of directly replaying complete simulation trajectories on real objects. The project page is available at https://affordart.github.io/ .",
+        "url": "http://arxiv.org/abs/2612.10836v1",
+        "published_date": "2026-12-07T11:02:52+00:00",
+        "updated_date": "2026-12-07T11:02:52+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.RO"
+        ],
+        "authors": [
+            "Yuhan Gao",
+            "Shuhan Jiang",
+            "Zhi Jing",
+            "Jicong Ao",
+            "Peng Liu",
+            "Chenjia Bai"
+        ],
+        "tldr": "AffordArt is a framework that generates articulated 3D assets from a single image, incorporating fine-grained voxel-level affordances to bridge the gap between 3D generation and robotic manipulation.",
+        "tldr_zh": "AffordArt 提出了一种从单张图像生成具有交互能力的铰接式 3D 资产的框架，通过引入体素级可供性（affordance）预测，有效解决了 3D 生成与机器人操作任务之间的鸿沟。",
+        "relevance_score": 6,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "Scaling Event-Based Deblurring Supervision via Event-Guided Reblurring",
+        "summary": "Event-based motion deblurring datasets, particularly those containing real motion blur, remain limited in scale and difficult to expand due to the need for dedicated, synchronized data acquisition. Pooling existing datasets is a straightforward way to increase supervision, but source-specific event statistics and blur formation may limit the effectiveness of their blurry observations for a fixed target-domain task. We propose ReBlurED, a target-trained event-conditioned diffusion framework that learns the target-domain conditional blur distribution from real target triplets. Given external sharp-event pairs, ReBlurED preserves their scene and motion content while replacing the corresponding source blurry observations with target-calibrated samples. Blur Kernel Guidance incorporates spatially varying event cues into the diffusion process. Once trained, a single ReBlurED model can reblur pairs from multiple external datasets without source blurry observations or per-source retraining, while event-window variation produces multiple blur extents from each sharp image. ReBlurED consistently improves performance across four deblurring backbones, demonstrating the effectiveness of target-calibrated blurry-observation replacement for reusing external sharp-event data.",
+        "url": "http://arxiv.org/abs/2612.10575v1",
+        "published_date": "2026-12-07T08:09:56+00:00",
+        "updated_date": "2026-12-07T08:09:56+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Yuhwan Jeong",
+            "Hoonhee Cho",
+            "Kuk-Jin Yoon"
+        ],
+        "tldr": "ReBlurED is a diffusion-based framework that synthesizes target-domain blurry observations from external sharp-event pairs, enabling the effective reuse of diverse datasets for training motion deblurring models.",
+        "tldr_zh": "ReBlurED 是一个基于扩散模型的框架，通过利用目标域的统计特性对外部清晰图像对进行重模糊处理，从而解决了运动去模糊领域数据匮乏的问题，有效提升了跨数据集训练的性能。",
+        "relevance_score": 6,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 7,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "UniGameBench: Unified Benchmark for Diverse Game Generation with Fine-Grained Vision-Grounded Verification",
+        "summary": "Large language models can generate increasingly complex games, yet evaluating whether these games function correctly throughout gameplay remains challenging. Successful execution and convincing visuals alone do not establish that interacting mechanics, state transitions, and multi-stage objectives are implemented as specified. To this end, we introduce UniGameBench, a unified benchmark for game generation with skill-guided, vision-grounded functional verification. UniGameBench comprises 100 human-reviewed, requirement-rich tasks spanning 18 genres, seven implementation technologies, and 2D, 2.5D, and 3D presentation formats. Task requirements are mapped to 782 interaction trajectories containing 2,198 checkpoints across nine diagnostic capabilities. Execution skills guide adaptive interaction and recovery, while checkpoints specify the observable behaviors to verify. An execution subagent collects timestamped gameplay evidence, which a separate review subagent assesses against fixed checkpoint criteria. Experiments across eight models and two agent harnesses show that configurations with 99% launch success can pass fewer than 60% of checkpoints, exposing a substantial gap between launchability and verified functionality. Functional performance and generation efficiency vary substantially across model-harness configurations. An ablation on DeepSeek V4 Flash further shows that increasing reasoning effort improves pass rates across all nine capabilities. Case analysis reveals inconsistent rule enforcement, incomplete state restoration, and broken state-dependent feedback during multi-stage gameplay. UniGameBench links task requirements to interaction evidence, enabling fine-grained assessment of generated games throughout gameplay.",
+        "url": "http://arxiv.org/abs/2612.10323v1",
+        "published_date": "2026-12-07T04:37:46+00:00",
+        "updated_date": "2026-12-07T04:37:46+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Qixiang Yin",
+            "Huanjin Yao",
+            "Cai Yuchen",
+            "Defan Xue",
+            "Jianghao Chen",
+            "Ziyi Wang",
+            "Fei Su",
+            "Zhicheng Zhao"
+        ],
+        "tldr": "UniGameBench is a comprehensive evaluation framework that uses vision-grounded verification to assess the functional correctness of AI-generated games beyond mere visual output.",
+        "tldr_zh": "UniGameBench 是一个全面的评估框架，利用基于视觉的验证机制，超越视觉生成层面，深入评估 AI 生成游戏的功能准确性。",
+        "relevance_score": 6,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "PAGen: Policy-Aware Agentic 3D Scene Generation for Embodied Navigation",
+        "summary": "Training embodied navigation policies requires diverse sim ulation environments, making agentic 3D scene genera tion a scalable source of training data. Existing methods primarily prioritize visual realism and physical plausibil ity, often overlooking scene navigability and training util ity, resulting in scenes-data whose difficulty may be poorly matched to the current policy model and costly to regener ate. We propose PAGen, a policy-in-the-loop agentic 3D scene generation framework that leverages policy execu tion feedback to assess generated scenes-data and provide guidance to edit data following the navigation policy ca pabilities. Specifically, we introduce Task-Difficulty-Aware Scene Planning, which estimates the initial scene difficulty based on the policy model and translates the task descrip tion and estimated difficulty into a structured scene rep resentation to guide scene generation. Then, Execution Grounded Diagnosis is designed for comparing policy roll outs under standard and oracle-assisted settings, combin ing task outcomes, behavioral traces, and spatial evidence to identify informative scenes and derive editing requests. Based on these requests, Constrained Scene Editing im plements constraint-compliant local modifications to gener ated scenes, enabling efficient iterative refinement without full-scene regeneration. Experiments on HM3D V1, HM3D V2, and HSSD demonstrate that PAGen improves down stream navigation policy performance over existing 3D scene generation methods while increasing data efficiency and reducing generation costs.Project page: https:// doublebeta25.github.io/PAGen/.",
+        "url": "http://arxiv.org/abs/2612.10313v1",
+        "published_date": "2026-12-07T04:27:57+00:00",
+        "updated_date": "2026-12-07T04:27:57+00:00",
+        "categories": [
+            "cs.CV"
+        ],
+        "authors": [
+            "Jinpeng Xue",
+            "Yanqi Bao",
+            "Jing Huo",
+            "Zhengqing Chen",
+            "Kai Chen",
+            "Jieqi Shi",
+            "Yang Gao"
+        ],
+        "tldr": "PAGen is a policy-in-the-loop framework that generates and iteratively refines 3D scenes tailored to the navigation capabilities of embodied agents, enhancing data efficiency and policy performance.",
+        "tldr_zh": "PAGen 是一个策略闭环的 3D 场景生成框架，通过将导航策略的执行反馈引入生成过程，实现针对智能体能力的场景定制与优化，从而提高数据效率和导航性能。",
+        "relevance_score": 6,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 8,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "IntrinsicGrid: Fast Material-Aware 3D Intrinsic Decomposition and Editing on Sparse Voxel Grids",
+        "summary": "3D intrinsic decomposition separates a scene into reflectance and shading from posed multi-view images for view-consistent editing, but the images constrain only the product of the two components. Existing methods address this ambiguity with 2D pixel priors that can cross surface boundaries or with pretrained albedo predictors whose outputs change across views. Both choices limit 3D decomposition accuracy. Moreover, neural fields take hours to optimize per scene, and global cluster edits modify every surface in that cluster. We present IntrinsicGrid, which stores and optimizes density, RGB reflectance, scalar shading, and a view-dependent residual on a sparse voxel grid from RGB images alone without a neural network. On this 3D grid, local priors compare neighboring surface voxels using the colors observed across all training views for an initial decomposition. Because local priors leave separated surfaces and inter-material brightness unaligned, a kernel density estimate groups voxels of similar reflectance into materials, and grid connectivity divides each material into regions. Alignment pulls each material toward one reflectance, and calibration sets the relative brightness across materials from boundary shading continuity. On the NeRF-Synthetic and Synthetic4Relight datasets, IntrinsicGrid achieves the highest reflectance peak signal-to-noise ratio without ground-truth scale correction, and stays highest on NeRF-Synthetic under a shared brightness rule. Across three datasets, IntrinsicGrid trains in 3.7 to 8.9 minutes on average, 28 to 83 times faster than IntrinsicNeRF. Once trained, the grid supports direct edits of reflectance, shading, and density per voxel, region, or material without retraining.",
+        "url": "http://arxiv.org/abs/2612.10270v1",
+        "published_date": "2026-12-07T03:36:34+00:00",
+        "updated_date": "2026-12-07T03:36:34+00:00",
+        "categories": [
+            "cs.CV",
+            "cs.GR"
+        ],
+        "authors": [
+            "Zihang Zhang",
+            "Fumihiko Ino"
+        ],
+        "tldr": "IntrinsicGrid introduces a fast, non-neural sparse voxel grid approach for 3D intrinsic decomposition that enables efficient, view-consistent material editing without the long optimization times of neural fields.",
+        "tldr_zh": "IntrinsicGrid 提出了一种基于稀疏体素网格的快速 3D 内在分解方法，摆脱了对神经网络的依赖，实现了高效的视点一致性材质编辑。",
+        "relevance_score": 5,
+        "novelty_claim_score": 8,
+        "clarity_score": 9,
+        "potential_impact_score": 7,
+        "overall_priority_score": 7
+    },
+    {
+        "title": "Calligraphic Cutting: Discrete Image Resizing with Cuts in Continuous Domain",
+        "summary": "Calligraphic cutting is a content-aware image resizing method that extends seam carving by replacing pixel-wide monotone seams with strip-shaped cuts defined in a continuous image domain. Their medial axes can follow image contours, allowing the removal of low-energy regions that conventional seams cannot access. Although this approach was originally introduced in a short presentation at SIGGRAPH 2012, its complete theoretical formulation, algorithmic details, and extensive experimental results have not previously been published. Furthermore, the original MATLAB implementation was not widely accessible. In this paper, we revisit the original work, provide its theoretical foundations and experimental results, and make the method publicly accessible through newly developed Python and interactive web-based implementations. During the reconstruction of the original algorithm, we also investigated several alternative strategies involving more elaborate energy functions, explicit detection of critical points, and additional geometric constraints. Interestingly, these experiments demonstrated that increased computational complexity does not necessarily improve geometric preservation. Our original algorithm, which combines flexible composite cutting trajectories with a simple gradient-based energy function, remains remarkably effective. By making both the theoretical framework and practical implementations publicly available, we aim to facilitate independent evaluation, reproduction, and further development of calligraphic cutting.",
+        "url": "http://arxiv.org/abs/2612.11431v1",
+        "published_date": "2026-12-07T16:33:41+00:00",
+        "updated_date": "2026-12-07T16:33:41+00:00",
+        "categories": [
+            "cs.GR",
+            "cs.CV"
+        ],
+        "authors": [
+            "Youyou Wang",
+            "Ergun Akleman"
+        ],
+        "tldr": "This paper formalizes and open-sources 'Calligraphic Cutting,' a continuous-domain alternative to seam carving that removes image regions via strip-shaped cuts to preserve structural integrity.",
+        "tldr_zh": "本文对“书法剪裁（Calligraphic Cutting）”进行了完整理论化并开源，这是一种通过连续域条状剪裁替代传统像素级缝合线（seam carving）的图像缩放方法，旨在更好地保留图像结构。",
+        "relevance_score": 3,
+        "novelty_claim_score": 4,
+        "clarity_score": 9,
+        "potential_impact_score": 4,
+        "overall_priority_score": 4
+    }
+]
